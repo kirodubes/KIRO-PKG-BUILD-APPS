@@ -14,6 +14,8 @@
   `/usr/share/kiro-hyprland-impasto-nemesis/`, and generates `shipped-hashes.txt` there from the git history of
   `hyprland.lua` and `modules/*.lua`. The golden copy is still taken from the source tree, so it holds the full config.
 - `build.sh` is the production copy with its header comments retargeted; version files start at `26.11-01`.
+- After the picard test run, `shipped-hashes.txt` also lists every committed version of the loader itself, so the
+  session wrapper can bring an older, unedited loader up to date.
 
 ### Files Modified
 - `kiro-hyprland-impasto-nemesis/` (new: `PKGBUILD`, `build.sh`, `readme.install`, `.current-version`, `.previous-version`)
