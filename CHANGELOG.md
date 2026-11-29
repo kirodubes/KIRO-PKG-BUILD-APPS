@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026.11.29
+
+### What Changed
+- **kiro-hyprland-impasto-nemesis (new):** an opt-in testing twin of kiro-hyprland-impasto that pilots layered
+  defaults: Kiro's Hyprland config loads from the package, so an update reaches users who already have the edition.
+  Built from `kirodubes/kiro-hyprland-impasto-nemesis`; not on any ISO list.
+
+### Technical Details
+- `kiro-hyprland-impasto-nemesis/PKGBUILD`: copied from the production recipe. `provides=`/`conflicts=('kiro-hyprland-impasto')`.
+  Production is not touched (hold until Erik lifts it), so unlike kiro-hwd it gets no `conflicts=` back; one side is
+  enough for pacman. `package()` puts the loader into `/etc/skel/.config/kiro-hyprland-impasto/hyprland.lua` and
+  `/usr/share/kiro-hyprland-impasto-nemesis/`, and generates `shipped-hashes.txt` there from the git history of
+  `hyprland.lua` and `modules/*.lua`. The golden copy is still taken from the source tree, so it holds the full config.
+- `build.sh` is the production copy with its header comments retargeted; version files start at `26.11-01`.
+
+### Files Modified
+- `kiro-hyprland-impasto-nemesis/` (new: `PKGBUILD`, `build.sh`, `readme.install`, `.current-version`, `.previous-version`)
+- `CHANGELOG.md`
+
 ## 2026.11.28
 
 ### What Changed
