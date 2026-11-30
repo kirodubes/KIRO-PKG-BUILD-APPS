@@ -2,6 +2,9 @@
 # the installer runs "kiro-hwd install" on the target, which writes the same file.
 # flip-fix: install and upgrade. It only reads the installed nvidia-utils version, so the chroot is fine, and a
 # system already on NVIDIA 620 gets the option with this kiro-hwd update (the pacman hook covers later driver changes).
+# drm-wait: upgrade only (sysfs again), once (--once). Makes the login screen wait for an installed NVIDIA driver on
+# installs from the normal boot entry that never ran kiro-hwd (SDDM "Failed to read display number from pipe",
+# riker 2026-11-30), and removes kiro-hwd's old early-KMS file. Nothing without an NVIDIA driver.
 post_install() {
     kiro-hwd flip-fix || true
 }
@@ -9,4 +12,5 @@ post_install() {
 post_upgrade() {
     kiro-hwd power || true
     kiro-hwd flip-fix || true
+    kiro-hwd drm-wait --once || true
 }
