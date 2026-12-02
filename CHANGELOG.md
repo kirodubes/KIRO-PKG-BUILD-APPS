@@ -3,7 +3,7 @@
 ## 2026.12.02
 
 ### What Changed
-- kiro-hyprland-dms, kiro-niri-dms, kiro-hyprland-noctalia, kiro-niri-noctalia: ship the new
+- kiro-hyprland-dms, kiro-niri-dms, kiro-niri-dms-nemesis, kiro-hyprland-noctalia, kiro-niri-noctalia: ship the new
   `mako.service.d/<edition>.conf` drop-in, so mako can't take the notifications from DMS / noctalia at login.
 
 ### Technical Details
@@ -11,7 +11,8 @@
   kiro-hyprland-caelestia.
 
 ### Files Modified
-- `kiro-hyprland-dms/PKGBUILD`, `kiro-niri-dms/PKGBUILD`, `kiro-hyprland-noctalia/PKGBUILD`, `kiro-niri-noctalia/PKGBUILD`
+- `kiro-hyprland-dms/PKGBUILD`, `kiro-niri-dms/PKGBUILD`, `kiro-niri-dms-nemesis/PKGBUILD`,
+  `kiro-hyprland-noctalia/PKGBUILD`, `kiro-niri-noctalia/PKGBUILD`
 
 ## 2026.11.29
 
