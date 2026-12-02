@@ -1,0 +1,86 @@
+# Maintainer: Erik Dubois <erik.dubois@gmail.com>
+pkgname=kiro-niri-dms-nemesis
+_licensedir="/usr/share/kiro/licenses"
+pkgver=26.12
+pkgrel=01
+pkgdesc="Testing twin of kiro-niri-dms: Kiro's niri defaults load from the package, so updates reach existing users"
+arch=('any')
+url="https://github.com/kirodubes/kiro-niri-dms-nemesis"
+license=('GPL3')
+# Opt-in swap for kiro-niri-dms (same files), so it conflicts with it and provides it for the
+# ISO lists and the premium app. No conflict with the sibling niri editions (kiro-niri,
+# kiro-ohmyniri): each ships its own config folder, session entry, wrapper and hook.
+provides=('kiro-niri-dms')
+conflicts=('kiro-niri-dms')
+depends=('niri>=26.04' 'dux-shell' 'kiro-wayland-dotfiles'
+         'kiro-keybindings'
+         'matugen' 'cava' 'kimageformats'
+         'xdg-desktop-portal-gtk'
+         'xdg-user-dirs' 'wl-clipboard' 'grim' 'slurp'
+         'pavucontrol' 'playerctl' 'wireplumber' 'brightnessctl'
+         'polkit' 'dconf'
+         'xwayland-satellite')
+optdepends=('power-profiles-daemon: power profile control via DMS (dms ipc call powerprofile)'
+            'cliphist: persistent clipboard history'
+            'cups-pk-helper: printing authentication agent'
+            'xdg-desktop-portal-gnome: screencasting support (pulls GNOME deps incl. nautilus)')
+makedepends=('git')
+install="${pkgname}.install"
+options=(!strip !emptydirs)
+source=("${pkgname}::git+${url}")
+sha256sums=('SKIP')
+
+package() {
+	local _src="${srcdir}/${pkgname}"
+
+	# Ship the whole skel tree (kiro-niri-dms/, the wallpaper, first-run script).
+	# System-wide dconf appearance defaults come from kiro-wayland-dotfiles, not
+	# this package; DMS themes its own bar + GTK apps from the wallpaper via
+	# matugen at runtime.
+	cp -a "${_src}/etc" "${pkgdir}/"
+
+	# Layered defaults: a new user's config.kdl is the loader, which includes Kiro's config from
+	# the golden copy below. cfg/ stays in skel: the premium app reads its current values there.
+	local _share="${pkgdir}/usr/share/${pkgname}"
+	install -Dm644 "${_src}/usr/share/${pkgname}/loader.kdl" "${_share}/loader.kdl"
+	install -Dm755 "${_src}/usr/share/${pkgname}/normalise" "${_share}/normalise"
+	install -m644 "${_src}/usr/share/${pkgname}/loader.kdl" \
+		"${pkgdir}/etc/skel/.config/kiro-niri-dms/config.kdl"
+
+	# Every version of config.kdl, cfg/*.kdl, scripts/*.sh and the loader ever committed, normalised
+	# the way the session wrapper does it: the wrapper swaps in the loader only when the user's files
+	# match (never edited), and brings an older unedited loader and unedited scripts up to date.
+	local _p="etc/skel/.config/kiro-niri-dms" _f _c
+	for _f in "${_p}/config.kdl" "usr/share/${pkgname}/loader.kdl" \
+		$(git -C "${_src}" log --format= --name-only -- "${_p}/cfg" "${_p}/scripts" | grep -E '\.(kdl|sh)$' | sort -u); do
+		for _c in $(git -C "${_src}" log --format=%H -- "${_f}"); do
+			git -C "${_src}" show "${_c}:${_f}" 2>/dev/null | "${_src}/usr/share/${pkgname}/normalise" - | sha256sum \
+				| cut -d' ' -f1
+		done
+	done | sort -u > "${_share}/shipped-hashes.txt"
+
+	# Own session entry: a wrapper points niri at this edition's own config folder
+	# (~/.config/kiro-niri-dms/ via NIRI_CONFIG) and ships as "Kiro Niri dms" — so
+	# switching editions never inherits a sibling's stale ~/.config/niri/. The hook +
+	# helper stamp NoDisplay=true on upstream's plain "Niri" entry (which would read
+	# the now unused ~/.config/niri/) so only the Kiro entries are offered; the
+	# .install applies it on first install, the hook re-applies after niri upgrades.
+	install -Dm755 "${_src}/usr/bin/kiro-niri-dms-session" "${pkgdir}/usr/bin/kiro-niri-dms-session"
+	install -Dm644 "${_src}/usr/share/wayland-sessions/kiro-niri-dms.desktop" \
+		"${pkgdir}/usr/share/wayland-sessions/kiro-niri-dms.desktop"
+	install -Dm755 "${_src}/usr/bin/kiro-niri-dms-hide-upstream-session" \
+		"${pkgdir}/usr/bin/kiro-niri-dms-hide-upstream-session"
+	install -Dm644 "${_src}/usr/share/libalpm/hooks/kiro-niri-dms-hide-upstream-session.hook" \
+		"${pkgdir}/usr/share/libalpm/hooks/kiro-niri-dms-hide-upstream-session.hook"
+
+	# Golden copy: the Kiro config the loader includes, at the same path as production, so a
+	# loader keeps working after a switch back to kiro-niri-dms. Taken from the source tree, so
+	# its config.kdl is the full Kiro one, not the loader.
+	install -dm755 "${pkgdir}/usr/share/kiro/kiro-niri-dms"
+	cp -a "${_src}/etc/skel/.config/." "${pkgdir}/usr/share/kiro/kiro-niri-dms/"
+
+	if [[ -f "${_src}/LICENSE" ]]; then
+		install -dm755 "${pkgdir}${_licensedir}/${pkgname}"
+		install -m644 "${_src}/LICENSE" "${pkgdir}${_licensedir}/${pkgname}/"
+	fi
+}
