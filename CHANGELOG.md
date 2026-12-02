@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12.02
+
+### What Changed
+- kiro-hyprland-dms, kiro-niri-dms, kiro-hyprland-noctalia, kiro-niri-noctalia: ship the new
+  `mako.service.d/<edition>.conf` drop-in, so mako can't take the notifications from DMS / noctalia at login.
+
+### Technical Details
+- One `install -Dm644` per recipe, before the licence block, the same pattern as kiro-hyprland-impasto and
+  kiro-hyprland-caelestia.
+
+### Files Modified
+- `kiro-hyprland-dms/PKGBUILD`, `kiro-niri-dms/PKGBUILD`, `kiro-hyprland-noctalia/PKGBUILD`, `kiro-niri-noctalia/PKGBUILD`
+
 ## 2026.11.29
 
 ### What Changed

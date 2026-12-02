@@ -58,6 +58,10 @@ package() {
 	install -dm755 "${pkgdir}/usr/share/kiro/kiro-niri-noctalia"
 	cp -a "${_src}/etc/skel/.config/." "${pkgdir}/usr/share/kiro/kiro-niri-noctalia/"
 
+	# noctalia owns notifications: keep mako (from kiro-wayland-dotfiles) out of this session only.
+	install -Dm644 "${_src}/usr/lib/systemd/user/mako.service.d/kiro-niri-noctalia.conf" \
+		"${pkgdir}/usr/lib/systemd/user/mako.service.d/kiro-niri-noctalia.conf"
+
 	if [[ -f "${_src}/LICENSE" ]]; then
 		install -dm755 "${pkgdir}${_licensedir}/${pkgname}"
 		install -m644 "${_src}/LICENSE" "${pkgdir}${_licensedir}/${pkgname}/"
