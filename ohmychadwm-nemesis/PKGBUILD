@@ -1,0 +1,120 @@
+# Maintainer: Erik Dubois <erik.dubois@gmail.com>
+pkgname=ohmychadwm-nemesis
+_pkgname=ohmychadwm
+_destname1="/etc/skel/.config/"
+_destname2="/etc/skel/.bin/"
+#_destname3="/usr/share/licenses/dwm/"
+#_destname4="/usr/share/man/man1/"
+_destname5="/usr/"
+_licensedir="/usr/share/edu/licenses/"
+pkgver=26.12
+pkgrel=01
+pkgdesc="Testing twin of ohmychadwm (opt-in, provides/conflicts it): Configuration files"
+arch=('any')
+url="https://github.com/kirodubes/ohmychadwm-nemesis"
+provides=('ohmychadwm')
+conflicts=("ohmychadwm-git" 'ohmychadwm')
+license=('GPL3')
+makedepends=(
+	'imlib2'
+	'make'
+	'gcc'
+)
+depends=(
+	'ohmychadwm-tweak-tool'
+	'kiro-ohmychadwm-hook'
+	'kiro-keybindings'
+	'acpi'
+	'alacritty'
+	'btop'
+	'dmenu'
+	'kiro-rofi'
+	'kiro-rofi-themes'
+	'kiro-powermenu'
+	'pamixer'
+	'feh'
+	'lxappearance'
+	'gcc'
+	'git'
+	'imlib2'
+	'maim'
+	'make'
+	'rofi'
+	'slock'
+	'sxhkd'
+	'thunar'
+	'ttf-jetbrains-mono-nerd'
+	'noto-fonts-cjk'
+	'wget'
+	'xclip'
+	'xorg-server'
+	'xorg-xsetroot'
+	'polkit-gnome'
+)
+
+optdepends=(
+  'fastcompmgr-git: compositor for transparency and effects'
+  'xdotool: the showcase scripts in /usr/share/ohmychadwm/showcase'
+  'network-manager-applet: network tray icon (autostarted)'
+  'flameshot: screenshot tray (autostarted)'
+  'xfce4-clipman-plugin: clipboard manager (autostarted)'
+  'xfce4-power-manager: battery and display power management (autostarted)'
+  'xfce4-notifyd: desktop notifications (autostarted)'
+  'volctl: volume tray icon (autostarted)'
+  'snixembed: shows the volctl tray icon in the chadwm systray (autostarted)'
+  'blueberry: Bluetooth tray (autostarted)'
+  'pamac-aur: update tray and package manager (autostarted)'
+  'numlockx: numlock on at login (autostarted)'
+  'xdg-user-dirs: create Desktop, Downloads, Documents at login'
+  'gvfs: trash and automount in Thunar'
+  'udisks2: mount USB drives from Thunar'
+  'thunar-volman: automount removable media in Thunar'
+  'thunar-archive-plugin: archive right-click menu in Thunar'
+  'file-roller: archive backend for thunar-archive-plugin'
+  'gnome-keyring: password storage for browsers'
+  'playerctl: media keys'
+  'xorg-xkill: Super+Shift+Escape kill window'
+  'xorg-xbacklight: brightness keys'
+  'scrot: Print key screenshot'
+  'xfce4-appfinder: Alt+F2 and Alt+F3'
+  'python-pywal16: wal colour scheme keybinding'
+  'alacritty-tweak-tool: keybinding'
+  'fish-tweak-tool: keybinding'
+  'fastfetch-tweak-tool: keybinding'
+  'meld: keybinding'
+  'gimp: keybinding'
+  'inkscape: keybinding'
+  'vlc: keybinding'
+  'obs-studio: keybinding'
+  'mintstick: keybinding'
+)
+options=(!strip !emptydirs)
+source=(${_pkgname}::"git+https://github.com/kirodubes/ohmychadwm-nemesis.git")
+sha256sums=('SKIP')
+install='readme.install'
+
+build() {
+  cd "$srcdir/$_pkgname/etc/skel/.config/ohmychadwm/chadwm"
+  make
+}
+
+package() {
+
+  cd "$srcdir/$_pkgname/etc/skel/.config/ohmychadwm/chadwm"
+  make PREFIX=/usr DESTDIR="$pkgdir" install
+
+  # Strip build artifacts so they don't ship under /etc/skel/
+  rm -f *.o ohmychadwm config.h
+
+	install -dm755 ${pkgdir}${_licensedir}${_pkgname}
+	install -m644  ${srcdir}/${_pkgname}/LICENSE ${pkgdir}${_licensedir}${_pkgname}
+
+	install -dm755 ${pkgdir}${_destname1}
+	cp -r  ${srcdir}/${_pkgname}${_destname1}* ${pkgdir}${_destname1}
+
+	install -dm755 ${pkgdir}${_destname2}
+	cp -r  ${srcdir}/${_pkgname}${_destname2}* ${pkgdir}${_destname2}
+
+	install -dm755 ${pkgdir}${_destname5}
+	cp -r  ${srcdir}/${_pkgname}${_destname5}* ${pkgdir}${_destname5}
+}

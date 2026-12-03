@@ -1,0 +1,29 @@
+# Maintainer: Erik Dubois <erik.dubois@gmail.com>
+pkgname=kiro-i3-nemesis
+_destname1="/etc/"
+_destname2="/usr/"
+_licensedir="/usr/share/kiro/licenses/"
+pkgver=26.10
+pkgrel=07
+pkgdesc="Testing twin of kiro-i3 (opt-in, provides/conflicts it): Desktop configuration for edu"
+arch=('any')
+url="https://github.com/kirodubes/kiro-i3-nemesis"
+license=('GPL3')
+makedepends=('i3-wm' 'i3status' 'feh' )
+conflicts=('edu-i3-git' 'kiro-i3')
+depends=('lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer')
+provides=('kiro-i3')
+options=(!strip !emptydirs)
+source=(${pkgname}::"git+https://github.com/kirodubes/kiro-i3-nemesis.git")
+sha256sums=('SKIP')
+install="${pkgname}.install"
+package() {
+	install -dm755 ${pkgdir}${_licensedir}${pkgname}
+	install -m644  ${srcdir}/${pkgname}/LICENSE ${pkgdir}${_licensedir}${pkgname}
+
+	install -dm755 ${pkgdir}${_destname1}
+	cp -r  ${srcdir}/${pkgname}${_destname1}* ${pkgdir}${_destname1}
+
+	install -dm755 ${pkgdir}${_destname2}
+	cp -r  ${srcdir}/${pkgname}${_destname2}* ${pkgdir}${_destname2}
+}

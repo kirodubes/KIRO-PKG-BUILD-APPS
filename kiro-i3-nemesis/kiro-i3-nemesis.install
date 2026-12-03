@@ -1,0 +1,16 @@
+post_install() {
+    # i3 is usually installed already, so the hide-upstream pacman hook will not fire: hide it directly.
+    /usr/bin/kiro-i3-hide-upstream-session || true
+    echo -e "\n** The files have been installed in /etc/skel/.config/i3 **\n"
+    # The pacman hook only fires when i3-wm is part of the transaction.
+    /usr/bin/kiro-i3-hide-sessions || true
+}
+
+post_upgrade() {
+    post_install
+}
+
+post_remove() {
+    [ -f /usr/share/xsessions/i3.desktop ] && sed -i '/^NoDisplay=true$/d' /usr/share/xsessions/i3.desktop
+    return 0
+}

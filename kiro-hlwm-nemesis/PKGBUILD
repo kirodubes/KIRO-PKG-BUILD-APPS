@@ -1,0 +1,74 @@
+# Maintainer: Erik Dubois <erik.dubois@gmail.com>
+pkgname=kiro-hlwm-nemesis
+_licensedir="/usr/share/kiro/licenses/"
+pkgver=26.10
+pkgrel=07
+pkgdesc="Testing twin of kiro-hlwm (opt-in, provides/conflicts it): The herbstluftwm edition of Kiro — a manual tiling X11 desktop"
+arch=('any')
+url="https://github.com/kirodubes/kiro-hlwm-nemesis"
+license=('GPL3')
+makedepends=('kiro-polybar' 'feh' )
+depends=(
+	# Window manager + session
+	'herbstluftwm'
+	'polybar'
+	# Kiro desktop stack
+	'alacritty'
+	'rofi'
+	'kiro-rofi'
+	'kiro-rofi-themes'
+	'kiro-powermenu'
+	'kiro-keybindings'
+	'archlinux-logout'
+	'betterlockscreen'
+	'feh'
+	'lxappearance'
+	'maim'
+	'xclip'
+	'polkit-gnome'
+	'network-manager-applet'
+	'xfce4-notifyd'
+	'pavucontrol'
+	'pamixer'
+	'playerctl'
+	'brightnessctl'
+	'numlockx'
+	'xdg-user-dirs'
+	'ttf-jetbrains-mono-nerd'
+)
+optdepends=(
+	'fastcompmgr-git: lightweight compositor (super+g toggle, autostart default)'
+	'picom: alternative compositor'
+	'pamac: package manager tray (pamac-tray)'
+	'blueberry: bluetooth tray applet (blueberry-tray)'
+	'xfce4-power-manager: battery / display power management applet'
+	'arandr: generate a ~/.screenlayout/<user>.sh monitor layout'
+	'xfce4-screenshooter: ctrl+Print interactive screenshot'
+	'flameshot: ctrl+shift+Print region screenshot'
+	'thunar: file manager (super+shift+Return)'
+)
+provides=('kiro-hlwm')
+conflicts=('kiro-hlwm')
+options=(!strip !emptydirs)
+install="${pkgname}.install"
+source=("${pkgname}::git+${url}.git")
+sha256sums=('SKIP')
+
+package() {
+	cd "${srcdir}/${pkgname}"
+
+	# Skel config tree → /etc/skel.
+	install -dm755 "${pkgdir}/etc"
+	cp -a etc/. "${pkgdir}/etc/"
+
+	# Pristine golden copy of the shipped config (for reset/restore tooling).
+	install -dm755 "${pkgdir}/usr/share/kiro/kiro-hlwm"
+	cp -a etc "${pkgdir}/usr/share/kiro/kiro-hlwm/"
+
+	# License.
+	install -dm755 "${pkgdir}${_licensedir}${pkgname}"
+	install -m644 LICENSE "${pkgdir}${_licensedir}${pkgname}/LICENSE"
+	# The Kiro session entry, its wrapper and the hide-upstream hook.
+	install -dm755 "${pkgdir}/usr"
+	cp -a "${srcdir}/${pkgname}/usr/." "${pkgdir}/usr/"
+}

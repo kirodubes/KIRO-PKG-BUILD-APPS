@@ -1,0 +1,14 @@
+post_install() {
+    # awesome is usually installed already, so the hide-upstream pacman hook will not fire: hide it directly.
+    /usr/bin/kiro-awesome-hide-upstream-session || true
+    echo -e "\n** The files have been installed in /etc/skel/.config/awesome **\n"
+}
+
+post_upgrade() {
+    post_install
+}
+
+post_remove() {
+    [ -f /usr/share/xsessions/awesome.desktop ] && sed -i '/^NoDisplay=true$/d' /usr/share/xsessions/awesome.desktop
+    return 0
+}

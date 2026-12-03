@@ -1,0 +1,28 @@
+# Maintainer: Erik Dubois <erik.dubois@gmail.com>
+pkgname=kiro-awesome-nemesis
+_destname="/etc/skel/.config/awesome/"
+_licensedir="/usr/share/kiro/licenses/"
+pkgver=26.10
+pkgrel=06
+pkgdesc="Testing twin of kiro-awesome (opt-in, provides/conflicts it): Desktop configuration for Kiro"
+arch=('any')
+url="https://github.com/kirodubes/kiro-awesome-nemesis"
+license=('GPL3')
+makedepends=('awesome' )
+conflicts=('edu-awesome-git' 'kiro-awesome')
+depends=('lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer')
+provides=('kiro-awesome')
+options=(!strip !emptydirs)
+source=(${pkgname}::"git+https://github.com/kirodubes/kiro-awesome-nemesis.git")
+sha256sums=('SKIP')
+install="${pkgname}.install"
+package() {
+	install -dm755 ${pkgdir}${_licensedir}${pkgname}
+	install -m644  ${srcdir}/${pkgname}/LICENSE ${pkgdir}${_licensedir}${pkgname}
+
+	install -dm755 ${pkgdir}${_destname}
+	cp -r  ${srcdir}/${pkgname}${_destname}* ${pkgdir}${_destname}
+	# The Kiro session entry, its wrapper and the hide-upstream hook.
+	install -dm755 "${pkgdir}/usr"
+	cp -a "${srcdir}/${pkgname}/usr/." "${pkgdir}/usr/"
+}
