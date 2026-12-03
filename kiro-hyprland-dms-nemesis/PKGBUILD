@@ -11,7 +11,7 @@ license=('GPL3')
 # folder (~/.config/kiro-hyprland-dms/ vs kiro-hyprland/), session entry, wrapper
 # and hook, so kiro-hyprland-dms + the classic kiro-hyprland coexist and are picked
 # per-login. BUT it cannot coexist with the noctalia editions (kiro-hyprland-noctalia,
-# kiro-niri-noctalia, kiro-hyprland-noctura): those pull `noctalia-shell` → `noctalia-qs`,
+# kiro-niri-noctalia): those pull `noctalia-shell` → `noctalia-qs`,
 # noctalia's own pinned Quickshell fork that `Provides`+`Conflicts` `quickshell`. DMS 1.5.0
 # needs the modern upstream `quickshell` (the FileBrowserModal `parentWindow` property is
 # absent in noctalia-qs 0.0.12 → the DMS shell silently fails to render). `quickshell` is

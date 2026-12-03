@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.12.03
+
+### What Changed
+- **kiro-hyprland-noctura and kiro-hyprland-noctura-nemesis removed.** Noctura was never an official edition (not in
+  ATT's Wayland list); it was a personal variant of kiro-hyprland-noctalia. Both recipes are gone, the packages are
+  out of nemesis_repo and the source repos are deleted.
+
+### Technical Details
+- `git rm -r` of both recipe folders. The kiro-hyprland-dms / -dms-nemesis PKGBUILD comment that lists the noctalia
+  editions no longer names noctura (comment only, no pkgrel bump).
+
+### Files Modified
+- `kiro-hyprland-noctura/` (removed), `kiro-hyprland-noctura-nemesis/` (removed)
+- `kiro-hyprland-dms/PKGBUILD`, `kiro-hyprland-dms-nemesis/PKGBUILD`
+
 ## 2026.12.02
 
 ### What Changed
