@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026.12.04
+
+### What Changed
+- **A failed build no longer passes silently in 32 recipes.** Every Wayland edition and its -nemesis twin, plus
+  hyprland-tweak-tool and kiro-wayland-dotfiles, lacked the build-failure block the other 88 recipes carry. When the
+  chroot build failed (kiro-dwl-nemesis, 2026-12-03), nothing was copied, no error showed, `.previous-version` was
+  promoted as if the version shipped, and the batch published without the package.
+
+### Technical Details
+- Inserted the block from `alacritty-tweak-tool/build.sh` before the `.previous-version` promotion: on failure it
+  logs `Build FAILED`, appends to `/tmp/failed`, skips the promotion and exits 1, so `1-build-all-packages.sh` lists
+  it under "did NOT build". The tail of `build_package()` is now identical to the reference; `bash -n` and shellcheck
+  show nothing new.
+- `/kiro-create-wayland-twm` copies `kiro-hyprland/build.sh` verbatim, so new Wayland editions inherit the fix.
+- kiro-plasma-meta left as is on purpose: plain `makepkg -df` under `set -e`, no version files, so a failure already
+  exits non-zero and the batch driver records it.
+- No package content changed: no rebuilds needed.
+
+### Files Modified
+- `build.sh` in: hyprland-tweak-tool, kiro-dwl(-nemesis), kiro-hyprland(-nemesis), kiro-hyprland-caelestia(-nemesis),
+  kiro-hyprland-dms(-nemesis), kiro-hyprland-impasto(-nemesis), kiro-hyprland-noctalia(-nemesis), kiro-labwc(-nemesis),
+  kiro-mango(-nemesis), kiro-niri-dms(-nemesis), kiro-niri-noctalia(-nemesis), kiro-noctalia, kiro-ohmyniri,
+  kiro-river(-nemesis), kiro-scroll(-nemesis), kiro-sway(-nemesis), kiro-wayfire(-nemesis), kiro-wayland-dotfiles
+
 ## 2026.12.03
 
 ### What Changed
