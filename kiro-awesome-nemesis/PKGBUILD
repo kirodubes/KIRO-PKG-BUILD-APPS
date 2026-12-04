@@ -8,9 +8,11 @@ pkgdesc="Testing twin of kiro-awesome (opt-in, provides/conflicts it): Desktop c
 arch=('any')
 url="https://github.com/kirodubes/kiro-awesome-nemesis"
 license=('GPL3')
-makedepends=('awesome' )
+makedepends=()
 conflicts=('edu-awesome-git' 'kiro-awesome')
-depends=('lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer')
+# The WM (and what its session starts) is a runtime depend: the twin's own login entry must start however the
+# package got installed (production leaves the WM to ATT's install list).
+depends=('awesome' 'lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer')
 provides=('kiro-awesome')
 options=(!strip !emptydirs)
 source=(${pkgname}::"git+https://github.com/kirodubes/kiro-awesome-nemesis.git")

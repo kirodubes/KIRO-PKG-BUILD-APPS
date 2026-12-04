@@ -11,8 +11,17 @@
   like the rest, so git fails instead of waiting for a password and blocking the batch.
 - **The root `build.sh` template is current again.** It lacked the `git+` pkgver fix and the build-failure block, so
   `copy-files-to-all-folders.sh` would have undone both in every recipe.
+- **kiro-awesome-nemesis, kiro-i3-nemesis and kiro-leftwm-nemesis now pull in their window manager.** Their own
+  "Kiro <WM>" login entry died with `exec: awesome: not found` on a box where ATT had never installed the WM (picard,
+  2026-12-04): the WM sat in `makedepends`, which pacman never installs. On 2026-12-03 the test passed only because
+  ATT had installed the WMs first.
 
 ### Technical Details
+- awesome: `awesome` moved from `makedepends` to `depends`; i3: `i3-wm i3status feh`; leftwm: `leftwm polybar feh`
+  (`git` stays a makedepend). Same reason as bspwm-nemesis on 2026-12-03; hlwm and qtile already had theirs in
+  `depends`. Test-built with `makepkg -d`, installed on picard with `pacman -U` (pulled in awesome, i3-wm, i3status,
+  leftwm), real logins as `tester2` without `~/.config`: all three PASS; break test 54 PASS, 0 FAIL. Needs its flow
+  to reach nemesis_repo (the local build was the same 26.12-01).
 - Inserted the block from `alacritty-tweak-tool/build.sh` before the `.previous-version` promotion: on failure it
   logs `Build FAILED`, appends to `/tmp/failed`, skips the promotion and exits 1, so `1-build-all-packages.sh` lists
   it under "did NOT build". The tail of `build_package()` is now identical to the reference; `bash -n` and shellcheck
@@ -33,6 +42,7 @@
 
 ### Files Modified
 - `build.sh` (root template), `kiro-plasma-meta/.custom-build.sh` (new), `CLAUDE.md`
+- `PKGBUILD` in: kiro-awesome-nemesis, kiro-i3-nemesis, kiro-leftwm-nemesis
 - `build.sh` in: hyprland-tweak-tool, kiro-dwl(-nemesis), kiro-hyprland(-nemesis), kiro-hyprland-caelestia(-nemesis),
   kiro-hyprland-dms(-nemesis), kiro-hyprland-impasto(-nemesis), kiro-hyprland-noctalia(-nemesis), kiro-labwc(-nemesis),
   kiro-mango(-nemesis), kiro-niri-dms(-nemesis), kiro-niri-noctalia(-nemesis), kiro-noctalia, kiro-ohmyniri,
