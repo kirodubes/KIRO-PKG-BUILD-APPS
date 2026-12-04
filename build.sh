@@ -112,7 +112,11 @@ bump_version() {
 
     local source_line
     source_line=$(grep -E '^\s*source=' "${pkgbuild}" || true)
-    if echo "${source_line}" | grep -qE '\$\{?pkgver\}?|\$\{?pkgrel\}?'; then
+    # git+ sources pull fresh upstream each build, so always bump them — the
+    # pkgver/pkgrel only name the clone dir, they are not part of a download URL.
+    # Only a non-git source that embeds the version must be bumped by hand.
+    if echo "${source_line}" | grep -qE '\$\{?pkgver\}?|\$\{?pkgrel\}?' \
+        && ! echo "${source_line}" | grep -qE 'git\+'; then
         log_warn "Source URL embeds pkgver/pkgrel — skipping auto-bump for '${pkgname}'. Set version manually when a new upstream release is published."
         return 0
     fi
@@ -229,6 +233,15 @@ build_package() {
 
     log_section "Cleaning up"
     find "${SCRIPT_DIR}" -maxdepth 1 \( -name "*.log" -o -name "*.deb" -o -name "*.tar.gz" \) -delete
+
+    if [[ "${success}" != "true" ]]; then
+        # .previous-version is deliberately NOT promoted here: it must never
+        # claim a version shipped when the build produced nothing. Exit non-zero
+        # so the batch driver can record this package as failed and move on.
+        log_error "Build FAILED for ${search}"
+        echo "Error: ${search} failed to build" | tee -a /tmp/failed
+        exit 1
+    fi
 
     cp "${SCRIPT_DIR}/.current-version" "${SCRIPT_DIR}/.previous-version"
 

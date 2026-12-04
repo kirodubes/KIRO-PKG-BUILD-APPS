@@ -7,6 +7,10 @@
   hyprland-tweak-tool and kiro-wayland-dotfiles, lacked the build-failure block the other 88 recipes carry. When the
   chroot build failed (kiro-dwl-nemesis, 2026-12-03), nothing was copied, no error showed, `.previous-version` was
   promoted as if the version shipped, and the batch published without the package.
+- **The same 32 recipes no longer hang on a missing or private git remote.** They now set `GIT_TERMINAL_PROMPT=0`
+  like the rest, so git fails instead of waiting for a password and blocking the batch.
+- **The root `build.sh` template is current again.** It lacked the `git+` pkgver fix and the build-failure block, so
+  `copy-files-to-all-folders.sh` would have undone both in every recipe.
 
 ### Technical Details
 - Inserted the block from `alacritty-tweak-tool/build.sh` before the `.previous-version` promotion: on failure it
@@ -16,9 +20,19 @@
 - `/kiro-create-wayland-twm` copies `kiro-hyprland/build.sh` verbatim, so new Wayland editions inherit the fix.
 - kiro-plasma-meta left as is on purpose: plain `makepkg -df` under `set -e`, no version files, so a failure already
   exits non-zero and the batch driver records it.
+- `GIT_TERMINAL_PROMPT=0` (with its comment) inserted right after `SCRIPT_DIR`, the same place as the reference.
+  kiro-plasma-meta has no git source, so it doesn't get it.
+- Root `build.sh` replaced by `alacritty-tweak-tool/build.sh`; the two differed only in those two blocks. Left
+  differing from the template (code, not comments): the `.custom-build.sh` folders, hyprland-tweak-tool (chroot-only,
+  a subset), the Wayland recipes (one extra `mkdir -p "${destiny}"`), and kiro-arc-kde, kiro-assistant and
+  kiro-keybindings (no `git+` fix, which changes nothing for them: their sources don't embed `pkgver`). A run of
+  `copy-files-to-all-folders.sh` would bring all of these in line without breaking any.
+- New `kiro-plasma-meta/.custom-build.sh` marker, so `copy-files-to-all-folders.sh` skips its `makepkg -df` script.
+- CLAUDE.md: the "root template is behind" warning replaced by the current state plus the markers.
 - No package content changed: no rebuilds needed.
 
 ### Files Modified
+- `build.sh` (root template), `kiro-plasma-meta/.custom-build.sh` (new), `CLAUDE.md`
 - `build.sh` in: hyprland-tweak-tool, kiro-dwl(-nemesis), kiro-hyprland(-nemesis), kiro-hyprland-caelestia(-nemesis),
   kiro-hyprland-dms(-nemesis), kiro-hyprland-impasto(-nemesis), kiro-hyprland-noctalia(-nemesis), kiro-labwc(-nemesis),
   kiro-mango(-nemesis), kiro-niri-dms(-nemesis), kiro-niri-noctalia(-nemesis), kiro-noctalia, kiro-ohmyniri,
