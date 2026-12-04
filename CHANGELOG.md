@@ -15,6 +15,8 @@
   "Kiro <WM>" login entry died with `exec: awesome: not found` on a box where ATT had never installed the WM (picard,
   2026-12-04): the WM sat in `makedepends`, which pacman never installs. On 2026-12-03 the test passed only because
   ATT had installed the WMs first.
+- **kiro-dwl-nemesis depends on `ttf-jetbrains-mono-nerd`**: its bar (dwlb) draws with JetBrainsMono Nerd Font,
+  which only came along through other packages.
 
 ### Technical Details
 - awesome: `awesome` moved from `makedepends` to `depends`; i3: `i3-wm i3status feh`; leftwm: `leftwm polybar feh`
@@ -39,6 +41,7 @@
 - New `kiro-plasma-meta/.custom-build.sh` marker, so `copy-files-to-all-folders.sh` skips its `makepkg -df` script.
 - CLAUDE.md: the "root template is behind" warning replaced by the current state plus the markers.
 - No package content changed: no rebuilds needed.
+- kiro-dwl-nemesis `depends` + `ttf-jetbrains-mono-nerd` (the bar icons restored in kiro-dwl-nemesis the same day).
 
 ### Files Modified
 - `build.sh` (root template), `kiro-plasma-meta/.custom-build.sh` (new), `CLAUDE.md`
