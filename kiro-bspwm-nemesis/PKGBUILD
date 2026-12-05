@@ -2,7 +2,7 @@
 pkgname=kiro-bspwm-nemesis
 _licensedir="/usr/share/kiro/licenses"
 pkgver=26.12
-pkgrel=01
+pkgrel=05
 pkgdesc="Testing twin of kiro-bspwm (opt-in, provides/conflicts it): Desktop configuration for Kiro"
 arch=('any')
 url="https://github.com/kirodubes/kiro-bspwm-nemesis"
@@ -13,7 +13,7 @@ provides=('kiro-bspwm')
 conflicts=('edu-bspwm-git' 'kiro-bspwm')
 # bspwm, sxhkd (all keys), kiro-polybar (the bar) and feh (wallpaper): the twin ships its own login entry, which
 # must start however the package got installed (production leaves them to ATT's install list).
-depends=('bspwm' 'sxhkd' 'kiro-polybar' 'polybar' 'feh' 'lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer')
+depends=('bspwm' 'sxhkd' 'kiro-polybar' 'polybar' 'feh' 'lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer' 'gnome-screenshot')
 makedepends=('git')
 options=(!strip !emptydirs)
 source=("${pkgname}::git+${url}")

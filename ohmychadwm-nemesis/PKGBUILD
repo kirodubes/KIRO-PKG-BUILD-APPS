@@ -8,7 +8,7 @@ _destname2="/etc/skel/.bin/"
 _destname5="/usr/"
 _licensedir="/usr/share/edu/licenses/"
 pkgver=26.12
-pkgrel=01
+pkgrel=04
 pkgdesc="Testing twin of ohmychadwm (opt-in, provides/conflicts it): Configuration files"
 arch=('any')
 url="https://github.com/kirodubes/ohmychadwm-nemesis"
@@ -32,6 +32,7 @@ depends=(
 	'kiro-rofi-themes'
 	'kiro-powermenu'
 	'pamixer'
+	'gnome-screenshot'
 	'feh'
 	'lxappearance'
 	'gcc'

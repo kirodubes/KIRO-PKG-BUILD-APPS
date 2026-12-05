@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.05
+
+### What Changed
+- **Ctrl+Shift+Print works on a KiroTux install too.** Seven X11 twins bind it to `gnome-screenshot -i`, which the Kiro
+  ISO ships but the KiroTux ISOs do not, and ATT only installs it with cinnamon and plasma. Their recipes now depend on
+  `gnome-screenshot` (Erik, 2026-12-05). Wayland editions keep their own screenshot tools.
+- New testing-twin recipes `kiro-system-files-nemesis` and `kiro-xfce-nemesis` (provides/conflicts the production name).
+
+### Files Modified
+- `ohmychadwm-nemesis/PKGBUILD`, `kiro-chadwm-nemesis/PKGBUILD`, `kiro-bspwm-nemesis/PKGBUILD`, `kiro-i3-nemesis/PKGBUILD`,
+  `kiro-leftwm-nemesis/PKGBUILD`, `kiro-awesome-nemesis/PKGBUILD`, `kiro-qtile-nemesis/PKGBUILD`
+
 ## 2026.12.04
 
 ### What Changed

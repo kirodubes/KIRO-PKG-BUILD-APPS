@@ -5,7 +5,7 @@ _destname1="/etc/skel/.config/"
 _destname2="/etc/skel/.bin/"
 _destname5="/usr/"
 _licensedir="/usr/share/kiro/licenses/"
-pkgver=26.11
+pkgver=26.12
 pkgrel=02
 pkgdesc="Testing twin of kiro-chadwm (opt-in, provides/conflicts it): Desktop configuration for Kiro"
 arch=('any')
@@ -25,6 +25,7 @@ depends=(
 	'kiro-rofi-themes'
 	'kiro-powermenu'
 	'pamixer'
+	'gnome-screenshot'
 	'feh'
 	'lxappearance'
 	'gcc'
