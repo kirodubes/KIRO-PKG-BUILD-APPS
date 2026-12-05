@@ -1,4 +1,6 @@
 post_install() {
+    # xfce4-session is usually installed already, so the hide-upstream pacman hook will not fire: hide it directly.
+    /usr/bin/kiro-xfce-hide-upstream-session || true
     echo -e "\n** The files have been installed in /etc/skel/.config/Thunar **"
     echo -e "\n** The files have been installed in /etc/skel/.config/xfce4 **"
     echo -e "\n** The files have been installed in /etc/skel/.config/autostart **"
@@ -7,4 +9,10 @@ post_install() {
 
 post_upgrade() {
     post_install
+}
+
+post_remove() {
+    # give the upstream X11 "Xfce Session" back; the Wayland one stays hidden as kiro-xfce does it too
+    [ -f /usr/share/xsessions/xfce.desktop ] && sed -i '/^NoDisplay=true$/d' /usr/share/xsessions/xfce.desktop
+    return 0
 }
