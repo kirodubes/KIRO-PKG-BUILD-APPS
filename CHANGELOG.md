@@ -12,9 +12,12 @@
   of volumeicon; snixembed shows volctl's icon in their XEmbed tray (chadwm pattern).
 - **New recipe `kiro-budgie-keybindings`:** the Kiro keys for Budgie as dconf defaults (arch any, depends dconf);
   pacman's dconf-update hook compiles them. build.sh copied from kiro-plasma-keybindings.
+- **New recipe `kiro-mate-keybindings`:** the Kiro keys for MATE as dconf defaults plus an AZERTY re-grab helper;
+  depends dconf + xorg-setxkbmap (the helper re-applies the layout).
 
 ### Files Modified
 - `kiro-budgie-keybindings/PKGBUILD`, `kiro-budgie-keybindings/build.sh` (new)
+- `kiro-mate-keybindings/PKGBUILD`, `kiro-mate-keybindings/build.sh` (new)
 - `kiro-hyprland/`, `kiro-hyprland-nemesis/`, `kiro-ohmyniri/` (removed)
 - `kiro-chadwm/PKGBUILD`, `kiro-chadwm-nemesis/PKGBUILD`, `ohmychadwm/PKGBUILD`, `ohmychadwm-nemesis/PKGBUILD`
 - `kiro-awesome-nemesis/PKGBUILD`, `kiro-bspwm-nemesis/PKGBUILD`, `kiro-i3-nemesis/PKGBUILD`, `kiro-leftwm-nemesis/PKGBUILD`
