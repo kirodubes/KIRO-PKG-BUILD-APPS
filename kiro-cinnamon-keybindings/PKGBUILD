@@ -1,0 +1,25 @@
+# Maintainer: Erik Dubois <erik.dubois@gmail.com>
+pkgname=kiro-cinnamon-keybindings
+_licensedir="/usr/share/kiro/licenses/"
+pkgver=26.12
+pkgrel=01
+pkgdesc="Kiro keyboard shortcuts for the Cinnamon desktop (dconf defaults)"
+arch=('any')
+url="https://github.com/kirodubes/kiro-cinnamon-keybindings"
+license=('GPL3')
+makedepends=('git')
+depends=('dconf')
+optdepends=('cinnamon: the desktop these shortcuts are for')
+provides=("${pkgname}")
+options=(!strip !emptydirs)
+source=(${pkgname}::"git+https://github.com/kirodubes/kiro-cinnamon-keybindings.git")
+sha256sums=('SKIP')
+
+package() {
+	install -dm755 ${pkgdir}${_licensedir}${pkgname}
+	install -m644 ${srcdir}/${pkgname}/LICENSE ${pkgdir}${_licensedir}${pkgname}
+
+	# pacman's dconf-update.hook compiles /etc/dconf/db/local.d on install and removal
+	cp -a ${srcdir}/${pkgname}/etc ${pkgdir}/
+	cp -a ${srcdir}/${pkgname}/usr/. ${pkgdir}/usr/
+}
