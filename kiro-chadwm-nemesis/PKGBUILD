@@ -19,6 +19,7 @@ makedepends=(
 depends=(
 	'acpi'
 	'alacritty'
+	'brightnessctl'
 	'btop'
 	'dmenu'
 	'kiro-rofi'

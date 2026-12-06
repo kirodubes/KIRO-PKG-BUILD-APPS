@@ -6,9 +6,12 @@
 - **Recipes `kiro-hyprland`, `kiro-hyprland-nemesis` and `kiro-ohmyniri` retired.** ATT stopped offering the plain
   Hyprland and Ohmyniri editions on 2026-11-30 and no ISO or package depends on them; the packages left nemesis_repo
   the same day (Erik, 2026-12-06).
+- **chadwm editions depend on `brightnessctl`.** kiro-chadwm, ohmychadwm and their -nemesis twins now run it for the
+  brightness keys instead of `light` (never installed, AUR only). The `xorg-xbacklight` optional dependency is gone.
 
 ### Files Modified
 - `kiro-hyprland/`, `kiro-hyprland-nemesis/`, `kiro-ohmyniri/` (removed)
+- `kiro-chadwm/PKGBUILD`, `kiro-chadwm-nemesis/PKGBUILD`, `ohmychadwm/PKGBUILD`, `ohmychadwm-nemesis/PKGBUILD`
 
 ## 2026.12.05
 
