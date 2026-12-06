@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.06
+
+### What Changed
+- **Recipes `kiro-hyprland`, `kiro-hyprland-nemesis` and `kiro-ohmyniri` retired.** ATT stopped offering the plain
+  Hyprland and Ohmyniri editions on 2026-11-30 and no ISO or package depends on them; the packages left nemesis_repo
+  the same day (Erik, 2026-12-06).
+
+### Files Modified
+- `kiro-hyprland/`, `kiro-hyprland-nemesis/`, `kiro-ohmyniri/` (removed)
+
 ## 2026.12.05
 
 ### What Changed
