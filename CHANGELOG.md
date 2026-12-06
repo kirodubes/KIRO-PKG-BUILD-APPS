@@ -16,12 +16,14 @@
   depends dconf + xorg-setxkbmap (the helper re-applies the layout).
 - **New recipe `kiro-cinnamon-keybindings`:** the Kiro keys for Cinnamon as dconf defaults (depends dconf).
 - **New recipe `kiro-gnome-keybindings`:** the Kiro keys for GNOME as dconf defaults (depends dconf).
+- **kiro-mate-keybindings depends on xdotool:** super + q / super + shift + q send alt + F4 to the active window.
 
 ### Files Modified
 - `kiro-budgie-keybindings/PKGBUILD`, `kiro-budgie-keybindings/build.sh` (new)
 - `kiro-mate-keybindings/PKGBUILD`, `kiro-mate-keybindings/build.sh` (new)
 - `kiro-cinnamon-keybindings/PKGBUILD`, `kiro-cinnamon-keybindings/build.sh` (new)
 - `kiro-gnome-keybindings/PKGBUILD`, `kiro-gnome-keybindings/build.sh` (new)
+- `kiro-mate-keybindings/PKGBUILD`
 - `kiro-hyprland/`, `kiro-hyprland-nemesis/`, `kiro-ohmyniri/` (removed)
 - `kiro-chadwm/PKGBUILD`, `kiro-chadwm-nemesis/PKGBUILD`, `ohmychadwm/PKGBUILD`, `ohmychadwm-nemesis/PKGBUILD`
 - `kiro-awesome-nemesis/PKGBUILD`, `kiro-bspwm-nemesis/PKGBUILD`, `kiro-i3-nemesis/PKGBUILD`, `kiro-leftwm-nemesis/PKGBUILD`

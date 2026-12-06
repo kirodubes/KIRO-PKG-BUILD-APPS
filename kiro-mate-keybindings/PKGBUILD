@@ -2,13 +2,13 @@
 pkgname=kiro-mate-keybindings
 _licensedir="/usr/share/kiro/licenses/"
 pkgver=26.12
-pkgrel=01
+pkgrel=02
 pkgdesc="Kiro keyboard shortcuts for the MATE desktop (dconf defaults)"
 arch=('any')
 url="https://github.com/kirodubes/kiro-mate-keybindings"
 license=('GPL3')
 makedepends=('git')
-depends=('dconf' 'xorg-setxkbmap')
+depends=('dconf' 'xorg-setxkbmap' 'xdotool')
 optdepends=('mate-settings-daemon: the MATE desktop these shortcuts are for')
 provides=("${pkgname}")
 options=(!strip !emptydirs)
