@@ -8,10 +8,13 @@
   the same day (Erik, 2026-12-06).
 - **chadwm editions depend on `brightnessctl`.** kiro-chadwm, ohmychadwm and their -nemesis twins now run it for the
   brightness keys instead of `light` (never installed, AUR only). The `xorg-xbacklight` optional dependency is gone.
+- **kiro-awesome/bspwm/i3/leftwm-nemesis: `snixembed` optional dependency.** Their sessions now start volctl instead
+  of volumeicon; snixembed shows volctl's icon in their XEmbed tray (chadwm pattern).
 
 ### Files Modified
 - `kiro-hyprland/`, `kiro-hyprland-nemesis/`, `kiro-ohmyniri/` (removed)
 - `kiro-chadwm/PKGBUILD`, `kiro-chadwm-nemesis/PKGBUILD`, `ohmychadwm/PKGBUILD`, `ohmychadwm-nemesis/PKGBUILD`
+- `kiro-awesome-nemesis/PKGBUILD`, `kiro-bspwm-nemesis/PKGBUILD`, `kiro-i3-nemesis/PKGBUILD`, `kiro-leftwm-nemesis/PKGBUILD`
 
 ## 2026.12.05
 

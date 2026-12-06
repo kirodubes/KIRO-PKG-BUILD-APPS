@@ -17,6 +17,7 @@ optdepends=('ttf-sourcecodepro-nerd'
 'ttf-iosevka-nerd' 
 'ttf-material-design-iconic-font'
 'ttf-meslo-nerd-font-powerlevel10k'
+'snixembed: shows the volctl tray icon in the leftwm tray (autostarted)'
 )
 provides=('kiro-leftwm')
 options=(!strip !emptydirs)
