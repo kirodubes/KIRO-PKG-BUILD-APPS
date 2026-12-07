@@ -26,4 +26,5 @@ package() {
 	cp -r  ${srcdir}/${pkgname}${_destname1}* ${pkgdir}${_destname1}
 	cp -r  ${srcdir}/${pkgname}${_destname1}.firstrun ${pkgdir}${_destname1}
 	cp -r  ${srcdir}/${pkgname}${_destname1}.last_change_time ${pkgdir}${_destname1}
+	cp -r  ${srcdir}/${pkgname}${_destname1}.version ${pkgdir}${_destname1}
 }
