@@ -1,8 +1,8 @@
 # Maintainer: Erik Dubois <erik.dubois@gmail.com>
 pkgname=kiro-wayfire-nemesis
 _licensedir="/usr/share/kiro/licenses"
-pkgver=26.11
-pkgrel=13
+pkgver=26.12
+pkgrel=03
 pkgdesc="Testing twin of kiro-wayfire (opt-in, provides/conflicts it): wayfire desktop edition for Kiro (wayfire + waybar, 3D effects, fuzzel + rofi launchers, pywal theming)"
 arch=('any')
 url="https://github.com/kirodubes/kiro-wayfire-nemesis"

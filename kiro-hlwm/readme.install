@@ -1,7 +1,9 @@
 post_install() {
+    # herbstluftwm is usually installed already, so the hide-upstream pacman hook will not fire: hide it directly.
+    /usr/bin/kiro-hlwm-hide-upstream-session || true
     echo
     echo "kiro-hlwm installed."
-    echo "  - Select the 'herbstluftwm' session in your display manager and log in."
+    echo "  - Select the 'Kiro Herbstluftwm' session in your display manager and log in."
     echo "  - Config is seeded to ~/.config/herbstluftwm on first login and is"
     echo "    configured at runtime in ~/.config/herbstluftwm/autostart (no compile)."
     echo "  - Reload the config live with Super+Shift+R."
@@ -10,8 +12,14 @@ post_install() {
 }
 
 post_upgrade() {
+    /usr/bin/kiro-hlwm-hide-upstream-session || true
     echo
     echo "kiro-hlwm upgraded. Your ~/.config/herbstluftwm is left untouched;"
     echo "compare against /usr/share/kiro/kiro-hlwm/ for new defaults."
     echo
+}
+
+post_remove() {
+    [ -f /usr/share/xsessions/herbstluftwm.desktop ] && sed -i '/^NoDisplay=true$/d' /usr/share/xsessions/herbstluftwm.desktop
+    return 0
 }

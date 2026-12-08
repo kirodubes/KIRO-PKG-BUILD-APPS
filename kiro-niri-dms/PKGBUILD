@@ -1,8 +1,8 @@
 # Maintainer: Erik Dubois <erik.dubois@gmail.com>
 pkgname=kiro-niri-dms
 _licensedir="/usr/share/kiro/licenses"
-pkgver=26.11
-pkgrel=06
+pkgver=26.12
+pkgrel=02
 pkgdesc="niri desktop edition for Kiro (niri + DankMaterialShell, scrollable-tiling Wayland)"
 arch=('any')
 url="https://github.com/kirodubes/kiro-niri-dms"
@@ -38,6 +38,26 @@ package() {
 	# matugen at runtime.
 	cp -a "${_src}/etc" "${pkgdir}/"
 
+	# Layered defaults: a new user's config.kdl is the loader, which includes Kiro's config from
+	# the golden copy below. cfg/ stays in skel: the premium app reads its current values there.
+	local _share="${pkgdir}/usr/share/${pkgname}"
+	install -Dm644 "${_src}/usr/share/${pkgname}/loader.kdl" "${_share}/loader.kdl"
+	install -Dm755 "${_src}/usr/share/${pkgname}/normalise" "${_share}/normalise"
+	install -m644 "${_src}/usr/share/${pkgname}/loader.kdl" \
+		"${pkgdir}/etc/skel/.config/kiro-niri-dms/config.kdl"
+
+	# Every version of config.kdl, cfg/*.kdl, scripts/*.sh and the loader ever committed, normalised
+	# the way the session wrapper does it: the wrapper swaps in the loader only when the user's files
+	# match (never edited), and brings an older unedited loader and unedited scripts up to date.
+	local _p="etc/skel/.config/kiro-niri-dms" _f _c
+	for _f in "${_p}/config.kdl" "usr/share/${pkgname}/loader.kdl" \
+		$(git -C "${_src}" log --format= --name-only -- "${_p}/cfg" "${_p}/scripts" | grep -E '\.(kdl|sh)$' | sort -u); do
+		for _c in $(git -C "${_src}" log --format=%H -- "${_f}"); do
+			git -C "${_src}" show "${_c}:${_f}" 2>/dev/null | "${_src}/usr/share/${pkgname}/normalise" - | sha256sum \
+				| cut -d' ' -f1
+		done
+	done | sort -u > "${_share}/shipped-hashes.txt"
+
 	# Own session entry: a wrapper points niri at this edition's own config folder
 	# (~/.config/kiro-niri-dms/ via NIRI_CONFIG) and ships as "Kiro Niri dms" — so
 	# switching editions never inherits a sibling's stale ~/.config/niri/. The hook +
@@ -52,8 +72,9 @@ package() {
 	install -Dm644 "${_src}/usr/share/libalpm/hooks/kiro-niri-dms-hide-upstream-session.hook" \
 		"${pkgdir}/usr/share/libalpm/hooks/kiro-niri-dms-hide-upstream-session.hook"
 
-	# Pristine, read-only golden copy of the desktop config at a stable path so
-	# the config can be reset back to Kiro niri (DMS) after a user experiments.
+	# Golden copy: the Kiro config the loader includes, at the same path as production, so a
+	# loader keeps working after a switch back to kiro-niri-dms. Taken from the source tree, so
+	# its config.kdl is the full Kiro one, not the loader.
 	install -dm755 "${pkgdir}/usr/share/kiro/kiro-niri-dms"
 	cp -a "${_src}/etc/skel/.config/." "${pkgdir}/usr/share/kiro/kiro-niri-dms/"
 

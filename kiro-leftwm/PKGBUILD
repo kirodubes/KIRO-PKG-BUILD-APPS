@@ -2,20 +2,23 @@
 pkgname=kiro-leftwm
 _destname1="/etc/skel/.config/"
 _licensedir="/usr/share/kiro/licenses/"
-pkgver=26.10
-pkgrel=11
+pkgver=26.12
+pkgrel=01
 pkgdesc="Desktop configuration for Leftwm"
 arch=('any')
 url="https://github.com/kirodubes/kiro-leftwm"
-license=('GPL3')
 replaces=('edu-leftwm-git')
+license=('GPL3')
 conflicts=('edu-leftwm-git')
 makedepends=('git')
-depends=('lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer')
+# The WM (and what its session starts) is a runtime depend: the Kiro login entry must start however the
+# package got installed, not only through ATT's install list.
+depends=('leftwm' 'polybar' 'feh' 'lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer' 'gnome-screenshot')
 optdepends=('ttf-sourcecodepro-nerd'
 'ttf-iosevka-nerd' 
 'ttf-material-design-iconic-font'
 'ttf-meslo-nerd-font-powerlevel10k'
+'snixembed: shows the volctl tray icon in the leftwm tray (autostarted)'
 )
 provides=("${pkgname}")
 options=(!strip !emptydirs)
@@ -28,4 +31,7 @@ package() {
 
 	install -dm755 ${pkgdir}${_destname1}
 	cp -r  ${srcdir}/${pkgname}${_destname1}* ${pkgdir}${_destname1}
+	# The Kiro session entry, its wrapper and the hide-upstream hook.
+	install -dm755 "${pkgdir}/usr"
+	cp -a "${srcdir}/${pkgname}/usr/." "${pkgdir}/usr/"
 }

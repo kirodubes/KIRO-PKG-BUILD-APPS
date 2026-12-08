@@ -2,7 +2,7 @@
 pkgname=kiro-niri-noctalia-nemesis
 _licensedir="/usr/share/kiro/licenses"
 pkgver=26.12
-pkgrel=01
+pkgrel=05
 pkgdesc="Testing twin of kiro-niri-noctalia (opt-in, provides/conflicts it): niri desktop edition for Kiro (niri + noctalia, scrollable-tiling Wayland)"
 arch=('any')
 url="https://github.com/kirodubes/kiro-niri-noctalia-nemesis"

@@ -2,7 +2,7 @@
 pkgname=kiro-mate
 _destname1="/usr"
 _licensedir="/usr/share/kiro/licenses/"
-pkgver=26.09
+pkgver=26.12
 pkgrel=01
 pkgdesc="mate defaults for Kiro — sets the Kiro wallpaper as the schema default (by Erik Dubois)"
 arch=('any')

@@ -1,8 +1,8 @@
 # Maintainer: Erik Dubois <erik.dubois@gmail.com>
 pkgname=kiro-hlwm-nemesis
 _licensedir="/usr/share/kiro/licenses/"
-pkgver=26.10
-pkgrel=07
+pkgver=26.12
+pkgrel=12
 pkgdesc="Testing twin of kiro-hlwm (opt-in, provides/conflicts it): The herbstluftwm edition of Kiro — a manual tiling X11 desktop"
 arch=('any')
 url="https://github.com/kirodubes/kiro-hlwm-nemesis"

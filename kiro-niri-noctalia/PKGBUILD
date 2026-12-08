@@ -1,11 +1,11 @@
 # Maintainer: Erik Dubois <erik.dubois@gmail.com>
 pkgname=kiro-niri-noctalia
 _licensedir="/usr/share/kiro/licenses"
-pkgver=26.11
-pkgrel=03
+pkgver=26.12
+pkgrel=01
 pkgdesc="niri desktop edition for Kiro (niri + noctalia, scrollable-tiling Wayland)"
 arch=('any')
-url="https://github.com/kirodubes/kiro-niri"
+url="https://github.com/kirodubes/kiro-niri-noctalia"
 license=('GPL3')
 # No conflict with the sibling niri editions (kiro-ohmyniri, kiro-niri-mds): each
 # ships its own config folder (~/.config/kiro-niri-noctalia/ vs kiro-ohmyniri/ vs

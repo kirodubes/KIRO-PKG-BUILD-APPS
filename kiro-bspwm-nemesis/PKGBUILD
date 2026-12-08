@@ -2,7 +2,7 @@
 pkgname=kiro-bspwm-nemesis
 _licensedir="/usr/share/kiro/licenses"
 pkgver=26.12
-pkgrel=05
+pkgrel=07
 pkgdesc="Testing twin of kiro-bspwm (opt-in, provides/conflicts it): Desktop configuration for Kiro"
 arch=('any')
 url="https://github.com/kirodubes/kiro-bspwm-nemesis"

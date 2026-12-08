@@ -61,10 +61,13 @@ package() {
 	cp -a etc/. "${pkgdir}/etc/"
 
 	# Pristine golden copy of the shipped config (for reset/restore tooling).
-	install -dm755 "${pkgdir}/usr/share/kiro/${pkgname}"
-	cp -a etc "${pkgdir}/usr/share/kiro/${pkgname}/"
+	install -dm755 "${pkgdir}/usr/share/kiro/kiro-hlwm"
+	cp -a etc "${pkgdir}/usr/share/kiro/kiro-hlwm/"
 
 	# License.
 	install -dm755 "${pkgdir}${_licensedir}${pkgname}"
 	install -m644 LICENSE "${pkgdir}${_licensedir}${pkgname}/LICENSE"
+	# The Kiro session entry, its wrapper and the hide-upstream hook.
+	install -dm755 "${pkgdir}/usr"
+	cp -a "${srcdir}/${pkgname}/usr/." "${pkgdir}/usr/"
 }

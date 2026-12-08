@@ -31,6 +31,7 @@ makedepends=('git')
 options=(!strip !emptydirs)
 source=("${pkgname}::git+${url}")
 sha256sums=('SKIP')
+install="${pkgname}.install"
 
 package() {
 	local _src="${srcdir}/${pkgname}"
@@ -39,6 +40,8 @@ package() {
 	# cp -a preserves modes — CRUCIAL: ~/.config/river/init must stay executable
 	# or river silently falls back to defaults.
 	cp -a "${_src}/etc" "${pkgdir}/"
+	# The Kiro session entry, its wrapper and the hide-upstream hook.
+	cp -a "${_src}/usr" "${pkgdir}/"
 
 	# Pristine, read-only golden copy of the desktop config at a stable path so the
 	# config can be reset back to Kiro river after a user experiments.

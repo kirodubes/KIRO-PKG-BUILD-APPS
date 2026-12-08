@@ -1,8 +1,8 @@
 # Maintainer: Erik Dubois <erik.dubois@gmail.com>
 pkgname=kiro-hyprland-impasto
 _licensedir="/usr/share/kiro/licenses"
-pkgver=26.11
-pkgrel=17
+pkgver=26.12
+pkgrel=03
 pkgdesc="Hyprland desktop edition for Kiro (Hyprland + impasto)"
 arch=('any')
 url="https://github.com/kirodubes/kiro-hyprland-impasto"
@@ -53,6 +53,34 @@ package() {
 	# shell itself in /etc/xdg/quickshell/impasto. The shell is system-wide so a
 	# package update reaches every user; its state lives in the user's XDG dirs.
 	cp -a "${_src}/etc" "${pkgdir}/"
+
+	# Layered defaults: a new user's hyprland.lua is the loader, which reads Kiro's config from the
+	# golden copy below. modules/ stays in skel: the premium app reads its env.lua there.
+	local _share="${pkgdir}/usr/share/${pkgname}"
+	install -Dm644 "${_src}/usr/share/${pkgname}/loader.lua" "${_share}/loader.lua"
+	install -m644 "${_src}/usr/share/${pkgname}/loader.lua" \
+		"${pkgdir}/etc/skel/.config/kiro-hyprland-impasto/hyprland.lua"
+
+	# Every version of hyprland.lua, modules/*.lua, scripts/ and bg/ ever committed: the session wrapper swaps
+	# in the loader only when the user's files match one of these (never edited).
+	# The loader's own history too, so an older unedited loader is brought up to date; scripts/ and bg/ so
+	# unedited older copies are refreshed once layered.
+	# Each version also as the installer leaves it: kiro_final (kirotux-calamares-config) strips the
+	# live-only Calamares lines from every config holding them, so an ISO install has that variant.
+	local _p="etc/skel/.config/kiro-hyprland-impasto" _f _c _t="${srcdir}/hash-tmp"
+	for _f in "${_p}/hyprland.lua" "usr/share/${pkgname}/loader.lua" \
+		$(git -C "${_src}" log --format= --name-only -- "${_p}/modules" "${_p}/scripts" "${_p}/bg" | sort -u); do
+		for _c in $(git -C "${_src}" log --format=%H -- "${_f}"); do
+			git -C "${_src}" show "${_c}:${_f}" > "${_t}" 2>/dev/null || continue
+			sha256sum < "${_t}" | cut -d' ' -f1
+			sed '/Live ISO only/,/calamares_polkit/d' "${_t}" | sha256sum | cut -d' ' -f1
+		done
+	done | sort -u > "${_share}/shipped-hashes.txt"
+	rm -f "${_t}"
+
+	# Changed Kiro defaults in impasto's profile reach existing users through these (session wrapper).
+	install -Dm755 "${_src}/usr/share/${pkgname}/migrate-profile.py" "${_share}/migrate-profile.py"
+	install -Dm644 "${_src}/usr/share/${pkgname}/profile-migrations.json" "${_share}/profile-migrations.json"
 
 	install -Dm755 "${_src}/usr/bin/impasto" "${pkgdir}/usr/bin/impasto"
 	install -Dm755 "${_src}/usr/bin/kiro-hyprland-impasto-session" \

@@ -1,26 +1,29 @@
 # Maintainer: Erik Dubois <erik.dubois@gmail.com>
 pkgname=kiro-bspwm
-_destname="/etc/skel/.config/bspwm/"
-_licensedir="/usr/share/kiro/licenses/"
+_licensedir="/usr/share/kiro/licenses"
 pkgver=26.10
 pkgrel=07
 pkgdesc="Desktop configuration for Kiro"
 arch=('any')
 url="https://github.com/kirodubes/kiro-bspwm"
-license=('GPL3')
-makedepends=()
-conflicts=('edu-bspwm-git')
 replaces=('edu-bspwm-git')
-depends=('lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer')
+license=('GPL3')
 provides=("${pkgname}")
+conflicts=('edu-bspwm-git')
+# bspwm, sxhkd (all keys), kiro-polybar (the bar) and feh (wallpaper): the Kiro login entry must start however
+# the package got installed, not only through ATT's install list.
+depends=('bspwm' 'sxhkd' 'kiro-polybar' 'polybar' 'feh' 'lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer' 'gnome-screenshot')
+optdepends=('snixembed: shows the volctl tray icon in the bspwm tray (autostarted)')
+makedepends=('git')
 options=(!strip !emptydirs)
 source=(${pkgname}::"git+https://github.com/kirodubes/kiro-bspwm.git")
 sha256sums=('SKIP')
 install='readme.install'
-package() {
-	install -dm755 ${pkgdir}${_licensedir}${pkgname}
-	install -m644  ${srcdir}/${pkgname}/LICENSE ${pkgdir}${_licensedir}${pkgname}
 
-	install -dm755 ${pkgdir}${_destname}
-	cp -r  ${srcdir}/${pkgname}${_destname}* ${pkgdir}${_destname}
+package() {
+	local _src="${srcdir}/${pkgname}"
+	# skel config, plus the Kiro session entry, its wrapper and the hide-upstream hook (usr/).
+	cp -a "${_src}/etc" "${_src}/usr" "${pkgdir}/"
+	install -dm755 "${pkgdir}${_licensedir}/${pkgname}"
+	install -m644 "${_src}/LICENSE" "${pkgdir}${_licensedir}/${pkgname}/"
 }

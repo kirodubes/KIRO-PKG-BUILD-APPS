@@ -2,7 +2,7 @@
 pkgname=kiro-gnome-keybindings
 _licensedir="/usr/share/kiro/licenses/"
 pkgver=26.12
-pkgrel=01
+pkgrel=04
 pkgdesc="Kiro keyboard shortcuts for the GNOME desktop (dconf defaults)"
 arch=('any')
 url="https://github.com/kirodubes/kiro-gnome-keybindings"

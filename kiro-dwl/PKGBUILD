@@ -36,7 +36,8 @@ depends=('wlroots0.18' 'bemenu' 'bemenu-wayland' 'variety' 'kiro-variety-config'
          'xdg-user-dirs' 'grim' 'slurp' 'wl-clipboard' 'wlr-randr'
          'polkit-gnome' 'network-manager-applet'
          'pavucontrol' 'playerctl' 'wireplumber' 'brightnessctl'
-         'pixman' 'fcft' 'xorg-xwayland' 'dconf')
+         'pixman' 'fcft' 'xorg-xwayland' 'dconf'
+         'ttf-jetbrains-mono-nerd')
 makedepends=('git' 'wlroots0.18' 'wayland' 'wayland-protocols' 'libinput'
              'libxkbcommon' 'pixman' 'fcft' 'tllist' 'pkgconf' 'libdrm')
 optdepends=('betterlockscreen: blurred lock-screen image cache (Ctrl+Alt+R)'

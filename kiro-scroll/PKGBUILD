@@ -30,6 +30,7 @@ makedepends=('git')
 options=(!strip !emptydirs)
 source=("${pkgname}::git+${url}")
 sha256sums=('SKIP')
+install="${pkgname}.install"
 
 package() {
 	local _src="${srcdir}/${pkgname}"
@@ -37,6 +38,8 @@ package() {
 	# Ship the whole skel tree (scroll/, waybar/config-scroll.jsonc, the wallpaper, …).
 	# cp -a preserves modes and includes hidden entries.
 	cp -a "${_src}/etc" "${pkgdir}/"
+	# The Kiro session entry, its wrapper and the hide-upstream hook.
+	cp -a "${_src}/usr" "${pkgdir}/"
 
 	# Pristine, read-only golden copy of the desktop config at a stable path so the
 	# config can be reset back to Kiro scroll after a user experiments.

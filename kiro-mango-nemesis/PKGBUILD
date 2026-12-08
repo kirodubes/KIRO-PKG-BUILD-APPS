@@ -2,7 +2,7 @@
 pkgname=kiro-mango-nemesis
 _licensedir="/usr/share/kiro/licenses"
 pkgver=26.12
-pkgrel=01
+pkgrel=09
 pkgdesc="Testing twin of kiro-mango (opt-in, provides/conflicts it): mangowc desktop edition for Kiro (animated wlroots tiling, waybar, pywal theming)"
 arch=('any')
 url="https://github.com/kirodubes/kiro-mango-nemesis"

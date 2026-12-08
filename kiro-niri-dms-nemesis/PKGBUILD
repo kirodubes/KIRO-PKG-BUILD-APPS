@@ -2,7 +2,7 @@
 pkgname=kiro-niri-dms-nemesis
 _licensedir="/usr/share/kiro/licenses"
 pkgver=26.12
-pkgrel=01
+pkgrel=08
 pkgdesc="Testing twin of kiro-niri-dms: Kiro's niri defaults load from the package, so updates reach existing users"
 arch=('any')
 url="https://github.com/kirodubes/kiro-niri-dms-nemesis"

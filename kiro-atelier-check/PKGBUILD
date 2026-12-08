@@ -2,8 +2,8 @@
 # KA Check — free, read-only check whether a PC can run Kiro Atelier. Public since 2026-11-07 (nemesis_repo).
 # pkgrel continues from the private kirotux-repo builds (last 26.11-30), so installed copies upgrade.
 pkgname=kiro-atelier-check
-pkgver=26.11
-pkgrel=64
+pkgver=26.12
+pkgrel=01
 pkgdesc="KA Check — tells whether this PC can run Kiro Atelier (read-only)"
 arch=('any')
 url="https://github.com/kirodubes/kiro-atelier-check"

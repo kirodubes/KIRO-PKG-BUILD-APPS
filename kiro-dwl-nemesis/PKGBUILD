@@ -21,8 +21,8 @@
 #   re-point the dep, and rebase the vendored patches (they do NOT apply to 0.8).
 pkgname=kiro-dwl-nemesis
 _licensedir="/usr/share/kiro/licenses"
-pkgver=26.10
-pkgrel=03
+pkgver=26.12
+pkgrel=09
 _dwlver=0.7                       # dwl release tag to build  (ALIGN — see gate above)
 pkgdesc="Testing twin of kiro-dwl (opt-in, provides/conflicts it): dwl desktop edition for Kiro (patched dwl + dwlb, suckless dwm-for-Wayland)"
 arch=('x86_64')                   # compiles native binaries (not 'any')

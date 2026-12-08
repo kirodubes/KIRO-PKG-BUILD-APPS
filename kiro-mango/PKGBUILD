@@ -1,7 +1,7 @@
 # Maintainer: Erik Dubois <erik.dubois@gmail.com>
 pkgname=kiro-mango
 _licensedir="/usr/share/kiro/licenses"
-pkgver=26.11
+pkgver=26.12
 pkgrel=01
 pkgdesc="mangowc desktop edition for Kiro (animated wlroots tiling, waybar, pywal theming)"
 arch=('any')

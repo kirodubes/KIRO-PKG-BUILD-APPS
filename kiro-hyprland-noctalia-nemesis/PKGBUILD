@@ -2,7 +2,7 @@
 pkgname=kiro-hyprland-noctalia-nemesis
 _licensedir="/usr/share/kiro/licenses"
 pkgver=26.12
-pkgrel=01
+pkgrel=04
 pkgdesc="Testing twin of kiro-hyprland-noctalia (opt-in, provides/conflicts it): Hyprland desktop edition for Kiro (Hyprland + noctalia)"
 arch=('any')
 url="https://github.com/kirodubes/kiro-hyprland-noctalia-nemesis"

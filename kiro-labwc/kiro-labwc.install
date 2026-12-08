@@ -1,0 +1,14 @@
+post_install() {
+    # labwc is usually installed already when this package lands, so the pacman hook (which only fires when the
+    # upstream session file is in the transaction) will not run: hide it directly.
+    /usr/bin/kiro-labwc-hide-upstream-session || true
+}
+
+post_upgrade() {
+    post_install
+}
+
+post_remove() {
+    [ -f /usr/share/wayland-sessions/labwc.desktop ] && sed -i '/^NoDisplay=true$/d' /usr/share/wayland-sessions/labwc.desktop
+    return 0
+}
