@@ -72,9 +72,8 @@ package() {
 	install -Dm644 "${_src}/usr/share/libalpm/hooks/kiro-niri-dms-hide-upstream-session.hook" \
 		"${pkgdir}/usr/share/libalpm/hooks/kiro-niri-dms-hide-upstream-session.hook"
 
-	# Golden copy: the Kiro config the loader includes, at the same path as production, so a
-	# loader keeps working after a switch back to kiro-niri-dms. Taken from the source tree, so
-	# its config.kdl is the full Kiro one, not the loader.
+	# Golden copy: the Kiro config the loader includes. Taken from the source tree, so its
+	# config.kdl is the full Kiro one, not the loader.
 	install -dm755 "${pkgdir}/usr/share/kiro/kiro-niri-dms"
 	cp -a "${_src}/etc/skel/.config/." "${pkgdir}/usr/share/kiro/kiro-niri-dms/"
 
