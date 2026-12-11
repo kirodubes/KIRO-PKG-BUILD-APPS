@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.11
+
+### What Changed
+- **kiro-awesome and kiro-awesome-nemesis depend on `playerctl` and `brightnessctl`.** Their media keys call
+  playerctl and their brightness keys now call brightnessctl (was xbacklight); neither was installed on an
+  awesome-only system.
+
+### Files Modified
+- `kiro-awesome/PKGBUILD`, `kiro-awesome-nemesis/PKGBUILD`
+
 ## 2026.12.06
 
 ### What Changed

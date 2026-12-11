@@ -2,7 +2,7 @@
 pkgname=kiro-awesome
 _destname="/etc/skel/.config/awesome/"
 _licensedir="/usr/share/kiro/licenses/"
-pkgver=26.10
+pkgver=26.12
 pkgrel=06
 pkgdesc="Desktop configuration for Kiro"
 arch=('any')
@@ -13,7 +13,7 @@ makedepends=()
 conflicts=('edu-awesome-git')
 # The WM (and what its session starts) is a runtime depend: the Kiro login entry must start however the
 # package got installed, not only through ATT's install list.
-depends=('awesome' 'lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer' 'gnome-screenshot' 'ttf-jetbrains-mono-nerd')
+depends=('awesome' 'lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'kiro-twm-tweak-tool' 'pamixer' 'gnome-screenshot' 'ttf-jetbrains-mono-nerd' 'playerctl' 'brightnessctl')
 optdepends=('snixembed: shows the volctl tray icon in the awesome tray (autostarted)')
 provides=(${pkgname})
 options=(!strip !emptydirs)
