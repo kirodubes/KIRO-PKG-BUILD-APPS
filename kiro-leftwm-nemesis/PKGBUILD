@@ -12,7 +12,7 @@ conflicts=('edu-leftwm-git' 'kiro-leftwm')
 makedepends=('git')
 # The WM (and what its session starts) is a runtime depend: the twin's own login entry must start however the
 # package got installed (production leaves the WM to ATT's install list).
-depends=('kiro-twm-tweak-tool' 'fastcompmgr-git' 'sxhkd' 'leftwm' 'polybar' 'feh' 'lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer' 'playerctl' 'brightnessctl' 'gnome-screenshot')
+depends=('kiro-twm-tweak-tool' 'fastcompmgr-git' 'sxhkd' 'archlinux-logout' 'leftwm' 'polybar' 'feh' 'lxappearance' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'pamixer' 'playerctl' 'brightnessctl' 'gnome-screenshot')
 optdepends=('ttf-sourcecodepro-nerd'
 'ttf-iosevka-nerd' 
 'ttf-material-design-iconic-font'

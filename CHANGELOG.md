@@ -7,9 +7,11 @@
   basic bindings; the theme's `up` script starts `sxhkd -c ~/.config/leftwm/sxhkd/sxhkdrc` for the other 40 Super
   shortcuts (Super+F1-F8 and more). With leftwm added to an XFCE install, sxhkd was missing and every one of them
   did nothing, with no error (seen on picard). kiro-bspwm and kiro-chadwm already depend on it.
+- **Both also depend on `archlinux-logout`** (Erik): Super+X calls it, and it was missing on the same install.
 
 ### Technical Details
-- `'sxhkd'` (extra) inserted after `'fastcompmgr-git'` in `depends=(…)`; checked by sourcing each PKGBUILD.
+- `'sxhkd'` (extra) and `'archlinux-logout'` (nemesis_repo) inserted after `'fastcompmgr-git'` in `depends=(…)`;
+  checked by sourcing each PKGBUILD.
 
 ### Files Modified
 - `kiro-leftwm/PKGBUILD`, `kiro-leftwm-nemesis/PKGBUILD`
