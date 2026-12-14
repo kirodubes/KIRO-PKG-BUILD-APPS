@@ -1,5 +1,41 @@
 # Changelog
 
+## 2026.12.14
+
+### What Changed
+- **kiro-leftwm and kiro-leftwm-nemesis depend on `sxhkd`** (Erik: y). leftwm's own key handler only carries the
+  basic bindings; the theme's `up` script starts `sxhkd -c ~/.config/leftwm/sxhkd/sxhkdrc` for the other 40 Super
+  shortcuts (Super+F1-F8 and more). With leftwm added to an XFCE install, sxhkd was missing and every one of them
+  did nothing, with no error (seen on picard). kiro-bspwm and kiro-chadwm already depend on it.
+
+### Technical Details
+- `'sxhkd'` (extra) inserted after `'fastcompmgr-git'` in `depends=(…)`; checked by sourcing each PKGBUILD.
+
+### Files Modified
+- `kiro-leftwm/PKGBUILD`, `kiro-leftwm-nemesis/PKGBUILD`
+
+## 2026.12.13
+
+### What Changed
+- **The 8 X11 TWM packages and their 8 -nemesis twins depend on `fastcompmgr-git`** (Erik: yes). Every one of
+  their configs starts fastcompmgr (`run fastcompmgr` / `fastcompmgr -c`, Super+G toggles it), but it was only in
+  the ISO package lists, so a TWM added later through ATT ran without a compositor and without an error (seen on
+  picard with kiro-leftwm). qtile, hlwm, chadwm and dusk had it as an optdepend; that line is gone now.
+
+### Technical Details
+- `'fastcompmgr-git'` inserted right after `'kiro-twm-tweak-tool'` in `depends=(…)`; it comes from chaotic-aur,
+  which the build chroot (`~/Documents/chroot-archlinux`) has, so makechrootpkg can install it. Each PKGBUILD
+  checked by sourcing it: the package once in `depends`, not in `optdepends`. picom stays an optdepend of hlwm and
+  dusk (alternative compositor).
+- **Built + published 2026-12-13 20:50-20:57** in one batch (one nemesis_repo publish): awesome 26.12-08 /
+  -nemesis 26.12-14, bspwm 26.12-06 / 26.12-12, chadwm 26.12-08 / 26.12-11, dusk 26.12-06 / 26.12-09, hlwm 26.12-04
+  / 26.12-15, i3 26.12-08 / 26.12-13, leftwm 26.12-07 / 26.12-13, qtile 26.12-05 / 26.12-07; every .PKGINFO has
+  `depend = fastcompmgr-git`. Tested on picard: updating kiro-leftwm to 26.12-07 pulled in fastcompmgr-git
+  (chaotic-aur), `/usr/bin/fastcompmgr` present.
+
+### Files Modified
+- `kiro-{awesome,bspwm,chadwm,dusk,hlwm,i3,leftwm,qtile}/PKGBUILD` and the same 8 `-nemesis/PKGBUILD`
+
 ## 2026.12.11
 
 ### What Changed
