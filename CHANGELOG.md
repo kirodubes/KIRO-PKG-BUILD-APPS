@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026.12.16
+
+### What Changed
+- **ohmychadwm-tweak-tool no longer depends on `ohmychadwm`** (Erik: y). Since 2026-10-25 the two depended on
+  each other, so a plain `pacman -R ohmychadwm` (and GUI uninstallers) failed with "breaks dependency 'ohmychadwm'
+  required by ohmychadwm-tweak-tool". A user reported they could not remove ohmychadwm from an XFCE install; XFCE
+  was not involved, the loop blocks it on every system. ohmychadwm still pulls the tool in, so installs are unchanged;
+  removing ohmychadwm now leaves the tool as an orphan.
+
+### Technical Details
+- `'ohmychadwm'` dropped from `depends=(…)`; the dependency edge ohmychadwm (and ohmychadwm-nemesis) →
+  ohmychadwm-tweak-tool stays.
+
+### Files Modified
+- `ohmychadwm-tweak-tool/PKGBUILD`
+
 ## 2026.12.14
 
 ### What Changed
