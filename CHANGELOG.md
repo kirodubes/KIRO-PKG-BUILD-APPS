@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.18
+
+### What Changed
+- **ohmychadwm + ohmychadwm-nemesis depend on xfce4-notifyd.** `run.sh` starts the notification daemon by its path,
+  but only kiro-xfce brought it in. The KiroTux Ohmychadwm ISO has no kiro-xfce, so its key-app check found no
+  notification daemon. Same fix as the other X11 configs on 2026-12-17. The optdepends line for it is gone.
+
+### Files Modified
+- `ohmychadwm/PKGBUILD`, `ohmychadwm-nemesis/PKGBUILD`
+
 ## 2026.12.16
 
 ### What Changed
