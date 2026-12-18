@@ -13,7 +13,8 @@ post_install() {
     _move_sddm_backups
     echo -e "\n** Ohmychadwm Tweak Tool installed"
     echo -e "** Launch it from your menu or run: ohmychadwm-tweak-tool (short: ott, or the old oma)"
-    echo -e "** Look, bar & windows, wallpaper, displays, mouse & touchpad, startup apps, default apps and keys"
+    echo -e "** Themes, bar & windows, wallpaper, displays, update & news"
+    echo -e "** With Kiro TWM Tweak Tool Premium installed, Ctrl+Alt+X opens Premium (every page in one window)"
     echo -e "**\n"
 }
 

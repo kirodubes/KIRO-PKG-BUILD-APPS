@@ -4,12 +4,12 @@ _pkgname=ohmychadwm-tweak-tool
 _destname1="/usr"
 _licensedir="/usr/share/kiro/licenses/"
 pkgver=26.12
-pkgrel=03
-pkgdesc="Ohmychadwm Tweak Tool — look, bar, wallpaper, displays, mouse, startup apps, default apps, keys, keyboard and updates for ohmychadwm"
+pkgrel=05
+pkgdesc="Ohmychadwm Tweak Tool — themes, bar, wallpaper, displays and updates for ohmychadwm; opens Kiro TWM Tweak Tool Premium when installed"
 arch=('any')
 url="https://github.com/kirodubes/${_pkgname}"
 license=('GPL3')
-depends=('python-gobject' 'gtk4' 'xfconf' 'polkit' 'arandr' 'xorg-xinput' 'xorg-setxkbmap' 'feh' 'xdg-utils'
+depends=('python-gobject' 'gtk4' 'xfconf' 'polkit' 'arandr' 'feh' 'xdg-utils'
          'xdotool' 'xorg-xprop' 'xorg-xset')
 optdepends=('xorg-xrdb: apply the cursor to ~/.Xresources live'
             'variety: the Variety wallpaper sources and Previous/Next'
