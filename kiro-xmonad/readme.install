@@ -1,0 +1,26 @@
+post_install() {
+    # xmonad may be installed already, so the hide-upstream pacman hook will not fire: hide it directly.
+    /usr/bin/kiro-xmonad-hide-upstream-session || true
+    echo
+    echo "kiro-xmonad installed."
+    echo "  - Select the 'Kiro Xmonad' session in your display manager and log in."
+    echo "  - Config is seeded to ~/.config/xmonad on first login and compiled there"
+    echo "    (the first login takes a few seconds longer)."
+    echo "  - Super+Shift+R recompiles xmonad.hs and restarts xmonad."
+    echo "  - After Haskell updates pacman recompiles every xmonad config by itself."
+    echo "  - Press Super+Ctrl+S for the keybindings cheatsheet."
+    echo
+}
+
+post_upgrade() {
+    /usr/bin/kiro-xmonad-hide-upstream-session || true
+    echo
+    echo "kiro-xmonad upgraded. Your ~/.config/xmonad is left untouched;"
+    echo "compare against /usr/share/kiro/kiro-xmonad/ for new defaults."
+    echo
+}
+
+post_remove() {
+    [ -f /usr/share/xsessions/xmonad.desktop ] && sed -i '/^NoDisplay=true$/d' /usr/share/xsessions/xmonad.desktop
+    return 0
+}

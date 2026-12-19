@@ -1,0 +1,77 @@
+# Maintainer: Erik Dubois <erik.dubois@gmail.com>
+pkgname=kiro-xmonad
+_licensedir="/usr/share/kiro/licenses/"
+pkgver=26.12
+pkgrel=02
+pkgdesc="The xmonad edition of Kiro — a dynamic tiling X11 desktop configured in Haskell"
+arch=('any')
+url="https://github.com/kirodubes/kiro-xmonad"
+license=('GPL3')
+makedepends=()
+depends=(
+	'kiro-twm-tweak-tool' 'fastcompmgr-git'  # Kiro TWM Tweak Tool: resolution and wallpaper on every X11 TWM
+	# Window manager + session
+	'xmonad'
+	'xmonad-contrib'
+	'xorg-xmessage'  # xmonad shows compile errors of xmonad.hs in a popup
+	'polybar'
+	# Kiro desktop stack
+	'alacritty'
+	'rofi'
+	'kiro-rofi'
+	'kiro-rofi-themes'
+	'kiro-powermenu'
+	'kiro-keybindings'
+	'archlinux-logout'
+	'betterlockscreen'
+	'feh'
+	'lxappearance'
+	'maim'
+	'xclip'
+	'polkit-gnome'
+	'network-manager-applet'
+	'xfce4-notifyd'
+	'pavucontrol'
+	'pamixer'
+	'playerctl'
+	'brightnessctl'
+	'numlockx'
+	'dmenu'  # super + shift + d
+	'scrot'  # Print
+	'xdg-user-dirs'
+	'ttf-jetbrains-mono-nerd'
+)
+optdepends=(
+	'picom: alternative compositor'
+	'pamac: package manager tray (pamac-tray)'
+	'blueberry: bluetooth tray applet (blueberry-tray)'
+	'xfce4-power-manager: battery / display power management applet'
+	'arandr: generate a ~/.screenlayout/<user>.sh monitor layout'
+	'xfce4-screenshooter: ctrl+Print interactive screenshot'
+	'flameshot: ctrl+shift+Print region screenshot'
+	'thunar: file manager (super+shift+Return)'
+)
+provides=("${pkgname}")
+options=(!strip !emptydirs)
+install='readme.install'
+source=("${pkgname}::git+${url}.git")
+sha256sums=('SKIP')
+
+package() {
+	cd "${srcdir}/${pkgname}"
+
+	# Skel config tree → /etc/skel.
+	install -dm755 "${pkgdir}/etc"
+	cp -a etc/. "${pkgdir}/etc/"
+
+	# Pristine golden copy of the shipped config (for reset/restore tooling).
+	install -dm755 "${pkgdir}/usr/share/kiro/kiro-xmonad"
+	cp -a etc "${pkgdir}/usr/share/kiro/kiro-xmonad/"
+
+	# License.
+	install -dm755 "${pkgdir}${_licensedir}${pkgname}"
+	install -m644 LICENSE "${pkgdir}${_licensedir}${pkgname}/LICENSE"
+	# The Kiro session entry, its wrapper and the hide-upstream hook.
+	install -dm755 "${pkgdir}/usr"
+	cp -a "${srcdir}/${pkgname}/usr/." "${pkgdir}/usr/"
+}
