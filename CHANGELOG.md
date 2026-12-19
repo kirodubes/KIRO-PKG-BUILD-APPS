@@ -1,14 +1,5 @@
 # Changelog
 
-## 2026.12.19
-
-### What Changed
-- **ohmychadwm + ohmychadwm-nemesis list pasystray as optdepend.** `run.sh` now starts pasystray when it is
-  installed and volctl only as the fallback; the optdepends say so.
-
-### Files Modified
-- `ohmychadwm/PKGBUILD`, `ohmychadwm-nemesis/PKGBUILD`
-
 ## 2026.12.18
 
 ### What Changed
