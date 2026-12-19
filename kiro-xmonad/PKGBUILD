@@ -2,7 +2,7 @@
 pkgname=kiro-xmonad
 _licensedir="/usr/share/kiro/licenses/"
 pkgver=26.12
-pkgrel=02
+pkgrel=06
 pkgdesc="The xmonad edition of Kiro — a dynamic tiling X11 desktop configured in Haskell"
 arch=('any')
 url="https://github.com/kirodubes/kiro-xmonad"
@@ -38,6 +38,8 @@ depends=(
 	'numlockx'
 	'dmenu'  # super + shift + d
 	'scrot'  # Print
+	'xdotool'  # polybar/launch.sh: makes xmonad publish the screen layout before the bars start
+	'xorg-xprop'
 	'xdg-user-dirs'
 	'ttf-jetbrains-mono-nerd'
 )
