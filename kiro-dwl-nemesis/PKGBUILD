@@ -34,7 +34,7 @@ license=('GPL3')
 depends=('wlroots0.18' 'bemenu' 'bemenu-wayland' 'variety' 'kiro-variety-config'
          'swaybg' 'rofi' 'kiro-rofi' 'kiro-rofi-themes'
          'hyprpicker' 'kiro-wayland-dotfiles'
-         'kiro-keybindings'
+         'kiro-keybindings' 'alacritty' 'kiro-powermenu'
          'xdg-desktop-portal-wlr' 'xdg-desktop-portal-gtk'
          'xdg-user-dirs' 'grim' 'slurp' 'wl-clipboard' 'wlr-randr'
          'polkit-gnome' 'network-manager-applet'

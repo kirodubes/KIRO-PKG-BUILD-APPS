@@ -5,10 +5,10 @@
 ### What Changed
 - **kiro-dwl depends on `alacritty` and `kiro-powermenu`.** On pure Arch (arch-pure VM, 2026-12-13) Super + Return
   and Super + Shift + X did nothing: dwl's `config.h` calls both, but only the Kiro ISO brought them in. kiro-chadwm
-  already depends on both, kiro-wayfire on kiro-powermenu.
+  already depends on both, kiro-wayfire on kiro-powermenu. The kiro-dwl-nemesis twin got the same two.
 
 ### Files Modified
-- `kiro-dwl/PKGBUILD`
+- `kiro-dwl/PKGBUILD`, `kiro-dwl-nemesis/PKGBUILD`
 
 ## 2026.12.18
 
