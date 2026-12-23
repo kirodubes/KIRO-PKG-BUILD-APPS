@@ -46,13 +46,13 @@ depends=(
 	'numlockx'
 	'betterlockscreen'
 	'ttf-jetbrains-mono-nerd'
+	'pasystray'
+	'libpulse'
 )
 optdepends=(
 	'fastcompmgr-git: lightweight compositor (run.sh default)'
 	'flameshot: super+shift+s region screenshot (autostarted when installed)'
 	'picom: alternative compositor'
-	'volctl: volume tray applet'
-	'snixembed: shows the volctl tray icon in the dusk systray (autostarted)'
 	'blueberry: bluetooth tray applet'
 	'xfce4-clipman-plugin: clipboard manager'
 	'xfce4-power-manager: battery / display power management'

@@ -33,11 +33,12 @@ depends=(
 	'xorg-xbacklight'
 	'xorg-xkill'
 	'xorg-xsetroot'
+	'pasystray'
+	'libpulse'
 )
 optdepends=(
 	'fastcompmgr-git: compositor for transparency and effects'
 	'flameshot: super+ctrl+Print region screenshot'
-	'snixembed: shows the volctl tray icon in the qtile systray (autostarted)'
 )
 provides=("${pkgname}")
 options=(!strip !emptydirs)

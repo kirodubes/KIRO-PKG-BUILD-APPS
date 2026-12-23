@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026.12.23
+
+### What Changed
+- **The eight X11 tiling WM packages depend on `pasystray` and `libpulse`**; the volctl and snixembed optional dependencies are gone.
+
+### Technical Details
+- `libpulse` brings `pactl`, which the start block uses to wait for the default sink. The -nemesis twins got the same.
+
+### Files Modified
+- `kiro-awesome/PKGBUILD`
+- `kiro-awesome-nemesis/PKGBUILD`
+- `kiro-bspwm/PKGBUILD`
+- `kiro-bspwm-nemesis/PKGBUILD`
+- `kiro-chadwm/PKGBUILD`
+- `kiro-chadwm-nemesis/PKGBUILD`
+- `kiro-dusk/PKGBUILD`
+- `kiro-dusk-nemesis/PKGBUILD`
+- `kiro-i3/PKGBUILD`
+- `kiro-i3-nemesis/PKGBUILD`
+- `kiro-leftwm/PKGBUILD`
+- `kiro-leftwm-nemesis/PKGBUILD`
+- `kiro-qtile/PKGBUILD`
+- `kiro-qtile-nemesis/PKGBUILD`
+- `ohmychadwm/PKGBUILD`
+- `ohmychadwm-nemesis/PKGBUILD`
+
 ## 2026.12.21
 
 ### What Changed

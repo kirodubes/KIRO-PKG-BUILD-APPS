@@ -54,6 +54,8 @@ depends=(
 	'polkit-gnome'
 	# run.sh starts the notification daemon by path; without kiro-xfce (KiroTux ISO, ATT on another DE) nothing else brings it
 	'xfce4-notifyd'
+	'pasystray'
+	'libpulse'
 )
 
 optdepends=(
@@ -63,8 +65,6 @@ optdepends=(
   'flameshot: screenshot tray (autostarted)'
   'xfce4-clipman-plugin: clipboard manager (autostarted)'
   'xfce4-power-manager: battery and display power management (autostarted)'
-  'volctl: volume tray icon (autostarted)'
-  'snixembed: shows the volctl tray icon in the chadwm systray (autostarted)'
   'blueberry: Bluetooth tray (autostarted)'
   'pamac-aur: update tray and package manager (autostarted)'
   'numlockx: numlock on at login (autostarted)'
