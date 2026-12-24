@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.24
+
+### What Changed
+- **`kiro-system-files` depends on `gaming-tweak-tool`** (the free app). Every Kiro and KiroTux system gets it with the next update, and every new
+  ISO has it. Super + Ctrl + Shift + G was in the keybindings, but the app was on no ISO, so the key did nothing.
+
+### Technical Details
+- The free app opens Gaming Tweak Tool Premium by itself when that is installed. The -nemesis twin got the same dependency.
+
+### Files Modified
+- `kiro-system-files/PKGBUILD`, `kiro-system-files-nemesis/PKGBUILD`
+
 ## 2026.12.23
 
 ### What Changed
