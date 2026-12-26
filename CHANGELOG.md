@@ -3,6 +3,8 @@
 ## 2026.12.26
 
 ### What Changed
+- **New package `virtual-machine-tweak-tool`:** the free app that sets up QEMU with virt-manager, or VirtualBox. Same recipe as
+  `gaming-tweak-tool`; files: `virtual-machine-tweak-tool/PKGBUILD`, `build.sh`, `readme.install`.
 - **`kiro-system-files` no longer depends on `gaming-tweak-tool`.** The free gaming app is on the package list of every Kiro and KiroTux ISO itself,
   so new ISOs keep it. Without the dependency it can be removed, and unticking it in the KiroTux installer works.
 
