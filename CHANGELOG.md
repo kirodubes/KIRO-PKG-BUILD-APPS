@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12.26
+
+### What Changed
+- **`kiro-system-files` no longer depends on `gaming-tweak-tool`.** The free gaming app is on the package list of every Kiro and KiroTux ISO itself,
+  so new ISOs keep it. Without the dependency it can be removed, and unticking it in the KiroTux installer works.
+
+### Technical Details
+- The dependency (2026.12.24) only brought the app to installed systems. Those that updated since then keep it.
+- The -nemesis twin got the same change; it is not built now.
+
+### Files Modified
+- `kiro-system-files/PKGBUILD`, `kiro-system-files-nemesis/PKGBUILD`
+
 ## 2026.12.24
 
 ### What Changed
