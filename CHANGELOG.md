@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12.27
+
+### What Changed
+- **`kiro-system-files` depends on `virtual-machine-tweak-tool`** (Erik), so systems that are already installed get the free Virtual Machine Tweak Tool with
+  their next update. New ISOs have it on their own package lists since 2026.12.26.
+
+### Technical Details
+- While the dependency is there, pacman refuses to remove the app alone, and unticking it on the Extras page of the KiroTux installer does nothing. Same
+  step as `gaming-tweak-tool` (in 2026.12.24, out 2026.12.26). The -nemesis twin got the same change; it is not built now.
+
+### Files Modified
+- `kiro-system-files/PKGBUILD`, `kiro-system-files-nemesis/PKGBUILD`
+
 ## 2026.12.26
 
 ### What Changed
