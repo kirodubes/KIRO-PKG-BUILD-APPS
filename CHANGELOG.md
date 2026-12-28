@@ -2,6 +2,13 @@
 
 ## 2026.12.28
 
+### kiro-noctalia: the defaults are in /etc/xdg
+
+- **What Changed:** `00-kiro.toml` ships in `/etc/xdg/noctalia/` instead of `/etc/skel`, so updates reach existing users. Needs noctalia 5.6.0.
+- **Technical Details:** the package also ships `drop-old-copy` and the hashes of every earlier version, for the session wrappers of the noctalia editions.
+  `kiro-hyprland-impasto`: `keybindings.txt` is in the hash list too.
+- **Files Modified:** `kiro-noctalia/PKGBUILD`, `kiro-hyprland-impasto/PKGBUILD`
+
 ### kiro-wayfire: updates reach existing users
 
 - **What Changed:** the package ships `update-config.py`, every version of `wayfire.ini` Kiro ever shipped, and the hash list of its other files.
