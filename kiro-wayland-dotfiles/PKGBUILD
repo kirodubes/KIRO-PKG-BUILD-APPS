@@ -40,6 +40,12 @@ package() {
 	install -Dm755 "${_src}/usr/bin/kiro-premium-hint" "${pkgdir}/usr/bin/kiro-premium-hint"
 
 	# Translations of the helpers' notifications (built by po/make-mo.sh in the source repo).
+	# After an update of a Kiro Hyprland edition: reload its running sessions once, with every file in place.
+	install -Dm755 "${_src}/usr/share/kiro-wayland-dotfiles/reload-hyprland" \
+		"${pkgdir}/usr/share/kiro-wayland-dotfiles/reload-hyprland"
+	install -Dm644 "${_src}/usr/share/libalpm/hooks/kiro-wayland-reload-hyprland.hook" \
+		"${pkgdir}/usr/share/libalpm/hooks/kiro-wayland-reload-hyprland.hook"
+
 	install -dm755 "${pkgdir}/usr/share/locale"
 	cp -a "${_src}/usr/share/locale/." "${pkgdir}/usr/share/locale/"
 

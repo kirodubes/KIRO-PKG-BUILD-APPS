@@ -2,6 +2,11 @@
 
 ## 2026.12.28
 
+### kiro-wayland-dotfiles: reload running sessions after an update
+
+- **What Changed:** the package ships a pacman hook and a script that reload running Kiro Hyprland sessions once after an edition was updated.
+- **Files Modified:** `kiro-wayland-dotfiles/PKGBUILD`
+
 ### kiro-noctalia: the defaults are in /etc/xdg
 
 - **What Changed:** `00-kiro.toml` ships in `/etc/xdg/noctalia/` instead of `/etc/skel`, so updates reach existing users. Needs noctalia 5.6.0.
