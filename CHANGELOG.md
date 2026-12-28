@@ -2,6 +2,12 @@
 
 ## 2026.12.28
 
+### kiro-wayfire: updates reach existing users
+
+- **What Changed:** the package ships `update-config.py`, every version of `wayfire.ini` Kiro ever shipped, and the hash list of its other files.
+- **Technical Details:** made from the source repo's git history at build time; `python` is a dependency now.
+- **Files Modified:** `kiro-wayfire/PKGBUILD`
+
 ### kiro-hyprland-dms, -noctalia, -caelestia, kiro-niri-noctalia: updates reach existing users
 
 - **What Changed:** each package ships a short loader as the user's `hyprland.lua` and a list of every config version Kiro shipped, so the

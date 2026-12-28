@@ -7,7 +7,7 @@ pkgdesc="wayfire desktop edition for Kiro (wayfire + waybar, 3D effects, fuzzel 
 arch=('any')
 url="https://github.com/kirodubes/kiro-wayfire"
 license=('GPL3')
-depends=('wayfire' 'wf-config' 'variety' 'kiro-variety-config'
+depends=('wayfire' 'wf-config' 'python' 'variety' 'kiro-variety-config'
          'waybar' 'swaybg' 'rofi' 'kiro-rofi' 'kiro-rofi-themes' 'kiro-powermenu' 'fuzzel'
          'python-pywal16'
          'hyprpicker' 'kiro-wayland-dotfiles'
@@ -50,6 +50,22 @@ package() {
 	# config can be reset back to Kiro wayfire after a user experiments.
 	install -dm755 "${pkgdir}/usr/share/kiro/kiro-wayfire"
 	cp -a "${_src}/etc/skel/.config/." "${pkgdir}/usr/share/kiro/kiro-wayfire/"
+
+	# Updates for existing users (run by the session wrapper): wayfire.ini is brought up to date per option, for which the
+	# script needs every version ever shipped; the other files are only replaced when they match a shipped version.
+	local _share="${pkgdir}/usr/share/${pkgname}" _skel="etc/skel/.config" _f _c _n=0
+	install -Dm755 "${_src}/usr/share/${pkgname}/update-config.py" "${_share}/update-config.py"
+	install -d "${_share}/shipped"
+	for _c in $(git -C "${_src}" log --reverse --format=%H -- "${_skel}/wayfire.ini"); do
+		_n=$((_n + 1))
+		git -C "${_src}" show "${_c}:${_skel}/wayfire.ini" > "${_share}/shipped/$(printf %03d "${_n}").ini"
+	done
+	for _f in $(git -C "${_src}" log --format= --name-only -- "${_skel}/wayfire" "${_skel}/waybar" "${_skel}/fuzzel" \
+		| grep -E '\.(sh|txt|jsonc|ini)$' | sort -u); do
+		for _c in $(git -C "${_src}" log --format=%H -- "${_f}"); do
+			git -C "${_src}" show "${_c}:${_f}" 2>/dev/null | sha256sum | cut -d' ' -f1
+		done
+	done | sort -u > "${_share}/shipped-hashes.txt"
 
 	if [[ -f "${_src}/LICENSE" ]]; then
 		install -dm755 "${pkgdir}${_licensedir}/${pkgname}"
