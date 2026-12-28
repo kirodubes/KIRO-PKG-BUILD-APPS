@@ -11,7 +11,7 @@ license=('GPL3')
 # ships its own config folder (~/.config/kiro-niri-noctalia/ vs kiro-ohmyniri/ vs
 # kiro-niri-mds/), session entry, wrapper and hook — no shared files — so all can
 # be installed and picked per-login.
-depends=('niri' 'noctalia' 'kiro-noctalia' 'kiro-wayland-dotfiles'
+depends=('niri>=26.04' 'noctalia' 'kiro-noctalia' 'kiro-wayland-dotfiles'
          'kiro-keybindings'
          'xdg-desktop-portal-gtk'
          'xdg-user-dirs' 'wl-clipboard' 'grim' 'slurp'
@@ -38,6 +38,26 @@ package() {
 	# between editions. System-wide dconf appearance defaults come from
 	# kiro-wayland-dotfiles, not this package.
 	cp -a "${_src}/etc" "${pkgdir}/"
+
+	# Layered defaults: a new user's config.kdl is the loader, which includes Kiro's config from
+	# the golden copy below. cfg/ stays in skel: the premium app reads its current values there.
+	local _share="${pkgdir}/usr/share/${pkgname}"
+	install -Dm644 "${_src}/usr/share/${pkgname}/loader.kdl" "${_share}/loader.kdl"
+	install -Dm755 "${_src}/usr/share/${pkgname}/normalise" "${_share}/normalise"
+	install -m644 "${_src}/usr/share/${pkgname}/loader.kdl" \
+		"${pkgdir}/etc/skel/.config/kiro-niri-noctalia/config.kdl"
+
+	# Every version of config.kdl, cfg/*.kdl, scripts/*.sh and the loader ever committed, normalised
+	# the way the session wrapper does it: the wrapper swaps in the loader only when the user's files
+	# match (never edited), and brings an older unedited loader and unedited scripts up to date.
+	local _p="etc/skel/.config/kiro-niri-noctalia" _f _c
+	for _f in "${_p}/config.kdl" "usr/share/${pkgname}/loader.kdl" "${_p}/keybindings.txt" \
+		$(git -C "${_src}" log --format= --name-only -- "${_p}/cfg" "${_p}/scripts" | grep -E '\.(kdl|sh)$' | sort -u); do
+		for _c in $(git -C "${_src}" log --format=%H -- "${_f}"); do
+			git -C "${_src}" show "${_c}:${_f}" 2>/dev/null | "${_src}/usr/share/${pkgname}/normalise" - | sha256sum \
+				| cut -d' ' -f1
+		done
+	done | sort -u > "${_share}/shipped-hashes.txt"
 
 	# Own session entry: a wrapper points niri at this edition's own config folder
 	# (~/.config/kiro-niri-noctalia/ via NIRI_CONFIG) and ships as "Kiro Niri Noctalia" — so switching

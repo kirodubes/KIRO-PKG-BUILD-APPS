@@ -2,14 +2,15 @@
 
 ## 2026.12.28
 
-### kiro-hyprland-dms, -noctalia, -caelestia: updates reach existing users
+### kiro-hyprland-dms, -noctalia, -caelestia, kiro-niri-noctalia: updates reach existing users
 
 - **What Changed:** each package ships a short loader as the user's `hyprland.lua` and a list of every config version Kiro shipped, so the
   session can switch unedited configs over.
 - **Technical Details:** `shipped-hashes.txt` is made from the source repo's git history at build time (raw and installer-stripped), as in
   `kiro-hyprland-impasto`; `hyprland-hq-dualscreen.lua` is left out on purpose.
 - **Files Modified:** `kiro-hyprland-dms/PKGBUILD`, `kiro-hyprland-noctalia/PKGBUILD`,
-  `kiro-hyprland-caelestia/PKGBUILD`
+  `kiro-hyprland-caelestia/PKGBUILD`, `kiro-niri-noctalia/PKGBUILD` (needs niri 26.04 now), `kiro-niri-dms/PKGBUILD` (the hash list also
+  holds `keybindings.txt`)
 
 ## 2026.12.27
 

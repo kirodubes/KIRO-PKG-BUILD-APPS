@@ -50,7 +50,7 @@ package() {
 	# the way the session wrapper does it: the wrapper swaps in the loader only when the user's files
 	# match (never edited), and brings an older unedited loader and unedited scripts up to date.
 	local _p="etc/skel/.config/kiro-niri-dms" _f _c
-	for _f in "${_p}/config.kdl" "usr/share/${pkgname}/loader.kdl" \
+	for _f in "${_p}/config.kdl" "usr/share/${pkgname}/loader.kdl" "${_p}/keybindings.txt" \
 		$(git -C "${_src}" log --format= --name-only -- "${_p}/cfg" "${_p}/scripts" | grep -E '\.(kdl|sh)$' | sort -u); do
 		for _c in $(git -C "${_src}" log --format=%H -- "${_f}"); do
 			git -C "${_src}" show "${_c}:${_f}" 2>/dev/null | "${_src}/usr/share/${pkgname}/normalise" - | sha256sum \
