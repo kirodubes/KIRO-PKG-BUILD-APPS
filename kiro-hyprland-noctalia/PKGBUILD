@@ -54,6 +54,26 @@ package() {
 	install -dm755 "${pkgdir}/usr/share/kiro/kiro-hyprland-noctalia"
 	cp -a "${_src}/etc/skel/.config/." "${pkgdir}/usr/share/kiro/kiro-hyprland-noctalia/"
 
+	# Layered defaults: a new user's hyprland.lua is the loader, which reads Kiro's config from the golden copy above.
+	local _share="${pkgdir}/usr/share/${pkgname}" _skel="etc/skel/.config/kiro-hyprland-noctalia"
+	install -Dm644 "${_src}/usr/share/${pkgname}/loader.lua" "${_share}/loader.lua"
+	install -m644 "${_share}/loader.lua" "${pkgdir}/${_skel}/hyprland.lua"
+
+	# Every version ever committed of hyprland.lua, the loader, scripts/ and keybindings.txt: the session wrapper
+	# only replaces a user's file that matches one of these (never edited).
+	# Each version also as the installer leaves it: kiro_final (kirotux-calamares-config) strips the live-only
+	# Calamares lines from every config holding them, so an ISO install has that variant.
+	local _f _c _t="${srcdir}/hash-tmp"
+	for _f in "${_skel}/hyprland.lua" "usr/share/${pkgname}/loader.lua" "${_skel}/keybindings.txt" \
+		$(git -C "${_src}" log --format= --name-only -- "${_skel}/scripts" | sort -u); do
+		for _c in $(git -C "${_src}" log --format=%H -- "${_f}"); do
+			git -C "${_src}" show "${_c}:${_f}" > "${_t}" 2>/dev/null || continue
+			sha256sum < "${_t}" | cut -d' ' -f1
+			sed '/Live ISO only/,/calamares_polkit/d' "${_t}" | sha256sum | cut -d' ' -f1
+		done
+	done | sort -u > "${_share}/shipped-hashes.txt"
+	rm -f "${_t}"
+
 	# noctalia owns notifications: keep mako (from kiro-wayland-dotfiles) out of this session only.
 	install -Dm644 "${_src}/usr/lib/systemd/user/mako.service.d/kiro-hyprland-noctalia.conf" \
 		"${pkgdir}/usr/lib/systemd/user/mako.service.d/kiro-hyprland-noctalia.conf"
