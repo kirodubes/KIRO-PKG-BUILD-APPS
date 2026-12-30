@@ -8,7 +8,7 @@ _destname2="/etc/skel/.bin/"
 _destname5="/usr/"
 _licensedir="/usr/share/edu/licenses/"
 pkgver=26.12
-pkgrel=03
+pkgrel=13
 pkgdesc="Configuration files"
 arch=('any')
 url="https://github.com/kirodubes/ohmychadwm"
@@ -54,6 +54,8 @@ depends=(
 	'polkit-gnome'
 	# run.sh starts the notification daemon by path; without kiro-xfce (KiroTux ISO, ATT on another DE) nothing else brings it
 	'xfce4-notifyd'
+	# glxinfo, for ohmychadwm-resume-redraw
+	'mesa-utils'
 	'pasystray'
 	'libpulse'
 )
