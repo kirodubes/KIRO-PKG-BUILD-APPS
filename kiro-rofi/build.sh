@@ -186,65 +186,29 @@ check_version() {
 }
 
 build_package() {
-    local pkgbuild="${SCRIPT_DIR}/PKGBUILD"
-    local search destiny CHROOT CHOICE
-    local makepkglist=""
-
+    local search destiny
     search="$(basename "${SCRIPT_DIR}")"
     destiny="${HOME}/EDU/nemesis_repo/x86_64/"
-    CHROOT="${HOME}/Documents/chroot-archlinux"
-    CHOICE=1
 
-    for i in ${makepkglist}; do
-        [[ "${search}" == "${i}" ]] && CHOICE=2
-    done
-
-    [[ -d /tmp/tempbuild ]] && rm -rf /tmp/tempbuild
-    mkdir /tmp/tempbuild
-    cp -r "${SCRIPT_DIR}/"* /tmp/tempbuild/
-
-    local success="false"
-
-    if [[ "${CHOICE}" == "1" ]]; then
-        log_section "Building ${search} in CHROOT ${CHROOT}"
-        arch-nspawn "${CHROOT}/root" pacman -Syu --noconfirm
-        if (cd /tmp/tempbuild && makechrootpkg -c -r "${CHROOT}"); then
-            success="true"
-        fi
-    else
-        log_section "Building ${search} with MAKEPKG"
-        if (cd /tmp/tempbuild && makepkg -s); then
-            success="true"
-        fi
-    fi
-
-    if [[ "${success}" == "true" ]]; then
-        log_section "Copying packages to ${destiny}"
-        cp -nv /tmp/tempbuild/*"${search}"*pkg.tar.zst "${destiny}" || \
-            log_warn "${search} already exists in destination — skipping copy"
-
-        local file_count
-        file_count=$(find "${destiny}" -maxdepth 1 -name "${search}*" -print | wc -l)
-        if [[ "${file_count}" -gt 2 ]]; then
-            printf "%s\n" "${search}" | tee -a /tmp/installed
-            find "${destiny}" -maxdepth 1 -name "${search}*" -exec basename {} \; | tee -a /tmp/installed
-        fi
-    fi
-
-    log_section "Cleaning up"
-    find "${SCRIPT_DIR}" -maxdepth 1 \( -name "*.log" -o -name "*.deb" -o -name "*.tar.gz" \) -delete
-
-    if [[ "${success}" != "true" ]]; then
-        # .previous-version is deliberately NOT promoted here: it must never
-        # claim a version shipped when the build produced nothing. Exit non-zero
-        # so the batch driver can record this package as failed and move on.
+    log_section "Building ${search} in a clean chroot"
+    if ! "${HOME}/.bin/kiro-chroot-build.sh" "${SCRIPT_DIR}" "${destiny}"; then
+        # .previous-version is not promoted: it must never claim a version shipped when the build produced nothing.
         log_error "Build FAILED for ${search}"
         echo "Error: ${search} failed to build" | tee -a /tmp/failed
         exit 1
     fi
 
-    cp "${SCRIPT_DIR}/.current-version" "${SCRIPT_DIR}/.previous-version"
+    local file_count
+    file_count=$(find "${destiny}" -maxdepth 1 -name "${search}*" -print | wc -l)
+    if [[ "${file_count}" -gt 2 ]]; then
+        printf "%s\n" "${search}" | tee -a /tmp/installed
+        find "${destiny}" -maxdepth 1 -name "${search}*" -exec basename {} \; | tee -a /tmp/installed
+    fi
 
+    log_section "Cleaning up"
+    find "${SCRIPT_DIR}" -maxdepth 1 \( -name "*.log" -o -name "*.deb" -o -name "*.tar.gz" \) -delete
+
+    cp "${SCRIPT_DIR}/.current-version" "${SCRIPT_DIR}/.previous-version"
     log_success "Build done for ${search}"
 }
 
