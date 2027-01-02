@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027.01.02
+
+### kiro-atelier-check: only a finished package lands in the synced delivery folder
+
+- **What Changed:** `build.sh` copies the package to a temporary folder first and then moves it in, so the sync client never sees a half-written file.
+- **Technical Details:** the temporary folder is in `~/.cache`, on the same file system, so the move is one step. An identical package that is already there is left alone.
+- **Files Modified:** `kiro-atelier-check/build.sh`
+
 ## 2026.12.28
 
 ### kiro-wayland-dotfiles: reload running sessions after an update

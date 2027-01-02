@@ -252,7 +252,7 @@ copy_to_kofi() {
     # Custom for this package (.custom-build.sh): Ko-fi delivers KA Check to Arch-based systems without
     # nemesis_repo, and next to Kiro Atelier, which depends on it. Every ~/Insync/KoFi/<product>/kiro-atelier-check/
     # folder gets the newest package + its .sha256 (the Ko-fi message checks it with sha256sum -c).
-    local search kofi_root keep newest dir old
+    local search kofi_root keep newest dir old stage
     local dirs=()
     search="$(basename "${SCRIPT_DIR}")"
     kofi_root="${HOME}/Insync/KoFi"
@@ -266,7 +266,14 @@ copy_to_kofi() {
     fi
     for dir in "${dirs[@]}"; do
         log_section "Copying $(basename "${newest}") to Ko-fi folder ${dir}"
-        cp -v "${newest}" "${dir}/"
+        # Insync syncs a file the moment it appears, so a slow cp straight into its folder can end in a file
+        # conflict. Copy outside it first (same file system), then move: the finished file appears in one step.
+        if ! cmp -s "${newest}" "${dir}/$(basename "${newest}")"; then
+            stage="$(mktemp -d "${HOME}/.cache/kofi-copy.XXXXXX")"
+            cp "${newest}" "${stage}/"
+            mv -fv "${stage}/$(basename "${newest}")" "${dir}/"
+            rmdir "${stage}"
+        fi
         (cd "${dir}" && sha256sum "$(basename "${newest}")" > "$(basename "${newest}").sha256")
         # Keep the newest ${keep} versions (+ their .sha256); drop the rest.
         while IFS= read -r old; do
